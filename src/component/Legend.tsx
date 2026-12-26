@@ -28,6 +28,9 @@ import { RechartsRootState } from '../state/store';
 import { RechartsTheme } from '../theme/RechartsTheme';
 import { useBackwardsCompatibleTheme } from '../theme/useBackwardsCompatibleTheme';
 
+/**
+ * @ensures result === entry.value
+ */
 function defaultUniqBy(entry: LegendPayload) {
   return entry.value;
 }

@@ -269,6 +269,10 @@ export type RadarComposedData = {
   isRange: boolean;
 };
 
+/**
+ * @ensures stroke: implies(stroke !== undefined && stroke !== '' && stroke !== 'none', result === stroke)
+ * @ensures fill: implies(stroke === undefined || stroke === '' || stroke === 'none', result === fill)
+ */
 function getLegendItemColor(stroke: string | undefined, fill: string | undefined): string | undefined {
   return stroke && stroke !== 'none' ? stroke : fill;
 }

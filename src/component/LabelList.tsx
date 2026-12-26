@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import { createContext, PropsWithoutRef, ReactNode, SVGProps, useContext } from 'react';
 import {
@@ -279,7 +280,11 @@ export function SetLabelListClipArea({
   return <LabelListClipAreaContext.Provider value={clipArea}>{children}</LabelListClipAreaContext.Provider>;
 }
 
-function isInRange(start: number, size: number, areaStart: number, areaSize: number): boolean {
+/**
+ * @ensures point: implies(size === 0, result === (areaStart <= start && start <= areaStart + areaSize))
+ * @ensures bar: implies(size !== 0, result === (Math.max(start, start + size) > areaStart && Math.min(start, start + size) < areaStart + areaSize))
+ */
+function isInRange(start: float64, size: float64, areaStart: float64, areaSize: float64): boolean {
   const areaEnd = areaStart + areaSize;
   if (size === 0) {
     // A point exactly on the edge of the domain is inside, so that it keeps its label.

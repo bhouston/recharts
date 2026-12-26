@@ -94,7 +94,13 @@ export type BaseLineType = number | ReadonlyArray<NullableCoordinate>;
 
 const defined = (p: NullableCoordinate): p is Coordinate => isWellBehavedNumber(p.x) && isWellBehavedNumber(p.y);
 const areaDefined = (d: NullableAreaPoint): d is AreaPoint => d.base != null && defined(d.base) && defined(d);
+/**
+ * @ensures Object.is(result, p.x)
+ */
 const getX = (p: Coordinate) => p.x;
+/**
+ * @ensures Object.is(result, p.y)
+ */
 const getY = (p: Coordinate) => p.y;
 
 const getCurveFactory = (type: CurveType, layout: LayoutType | undefined): CurveFactory => {

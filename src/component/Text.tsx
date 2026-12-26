@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import {
   CSSProperties,
@@ -547,17 +548,17 @@ function selectHaloStroke(theme: RechartsTheme): HaloStroke | undefined {
  * The geometry of the text bounding box, in the text's own coordinate system.
  */
 export type TextBox = {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
+  x: float64;
+  y: float64;
+  width: float64;
+  height: float64;
 };
 
 export type TextPathMetrics = {
-  pathLength: number;
-  textLength: number;
-  textHeight: number;
-  startOffset: number;
+  pathLength: float64;
+  textLength: float64;
+  textHeight: float64;
+  startOffset: float64;
 };
 
 export type TextPathBackgroundGeometry = {
@@ -628,10 +629,18 @@ export function getTextPathBackgroundGeometry(
   };
 }
 
+/**
+ * @ensures none: implies(a === null, !result)
+ * @ensures same: implies(a !== null, result === (a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height))
+ */
 function isSameTextBox(a: TextBox | null, b: TextBox): boolean {
   return a != null && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 }
 
+/**
+ * @ensures none: implies(a === null, !result)
+ * @ensures same: implies(a !== null, result === (a.pathLength === b.pathLength && a.textLength === b.textLength && a.textHeight === b.textHeight && a.startOffset === b.startOffset))
+ */
 function isSameTextPathMetrics(a: TextPathMetrics | null, b: TextPathMetrics): boolean {
   return (
     a != null &&

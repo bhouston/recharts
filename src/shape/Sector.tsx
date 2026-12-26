@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import { SVGProps } from 'react';
 import { clsx } from '../util/clsx';
@@ -10,7 +11,12 @@ import { resolveDefaultProps } from '../util/resolveDefaultProps';
 import { svgPropertiesAndEvents } from '../util/svgPropertiesAndEvents';
 import { roundTemplateLiteral } from '../util/round';
 
-const getDeltaAngle = (startAngle: number, endAngle: number) => {
+/**
+ * @ensures limit: !(result > 359.999) && !(result < -359.999)
+ * @ensures sign: implies(endAngle - startAngle > 0, !(result < 0)) && implies(endAngle - startAngle < 0, !(result > 0))
+ * @ensures same: implies(endAngle - startAngle === 0, result === 0)
+ */
+const getDeltaAngle = (startAngle: float64, endAngle: float64) => {
   const sign = mathSign(endAngle - startAngle);
   const deltaAngle = Math.min(Math.abs(endAngle - startAngle), 359.999);
 

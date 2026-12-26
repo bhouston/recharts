@@ -517,6 +517,10 @@ type PropsWithDefaults<DataPointType, ValueAxisType> = WithIdRequired<
   RequiresDefaultProps<StringFillProps<DataPointType, ValueAxisType>, typeof defaultAreaProps>
 >;
 
+/**
+ * @ensures stroke: implies(stroke !== undefined && stroke !== '' && stroke !== 'none', result === stroke)
+ * @ensures fill: implies(stroke === undefined || stroke === '' || stroke === 'none', result === fill)
+ */
 function getLegendItemColor(stroke: string | undefined, fill: string | undefined): string | undefined {
   return stroke && stroke !== 'none' ? stroke : fill;
 }

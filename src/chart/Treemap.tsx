@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import { PureComponent, ReactNode, useCallback, useMemo, useState } from 'react';
 import omit from 'es-toolkit/compat/omit';
@@ -135,7 +136,11 @@ const options: ChartOptions = {
 
 const NEST_INDEX_HEIGHT = 30;
 
-const getTreemapRenderHeight = (height: number, type: Props['type']) => {
+/**
+ * @ensures nest: implies(type === 'nest', Object.is(result, height - 30))
+ * @ensures flat: implies(type !== 'nest', Object.is(result, height))
+ */
+const getTreemapRenderHeight = (height: float64, type: Props['type']) => {
   if (type === 'nest') {
     return height - NEST_INDEX_HEIGHT;
   }

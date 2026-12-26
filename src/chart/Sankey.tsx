@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import { ComponentType, MouseEvent, ReactElement, ReactNode, SVGProps, useCallback, useMemo, useState } from 'react';
 import maxBy from 'es-toolkit/compat/maxBy';
@@ -68,6 +69,9 @@ const interpolationGenerator = (a: number, b: number) => {
   return (animationElapsedTime: number) => ka + kb * animationElapsedTime;
 };
 
+/**
+ * @ensures Object.is(result, node.y + node.dy / 2)
+ */
 const centerY = (node: SankeyNode) => node.y + node.dy / 2;
 
 const cubicValue = (start: number, control1: number, control2: number, end: number, t: number): number => {
@@ -117,7 +121,10 @@ const getSumWithWeightedTarget = (
     return result + centerY(targetNode) * getValue(links[id]);
   }, 0);
 
-const ascendingY = (a: { y: number }, b: { y: number }) => a.y - b.y;
+/**
+ * @ensures Object.is(result, a.y - b.y)
+ */
+const ascendingY = (a: { y: float64 }, b: { y: float64 }) => a.y - b.y;
 
 type NodeAdjacency = {
   sourceNodes: number[];
@@ -692,6 +699,7 @@ type SankeyTooltipPayload = { payload: SankeyNode | SankeyLink; name: unknown; v
 /**
  * Returns true if the value is a color that paints something, as opposed to a missing color or `none`.
  * @param value fill or stroke
+ * @ensures result === (typeof value === 'string' && value !== 'none')
  */
 function isPaint(value: unknown): value is string {
   return typeof value === 'string' && value !== 'none';

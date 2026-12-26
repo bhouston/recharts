@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import {
   cloneElement,
@@ -290,7 +291,12 @@ export const isLabelContentAFunction = (content: unknown): content is (props: Pr
   return content != null && typeof content === 'function';
 };
 
-const getDeltaAngle = (startAngle: number, endAngle: number) => {
+/**
+ * @ensures limit: !(result > 360) && !(result < -360)
+ * @ensures sign: implies(endAngle - startAngle > 0, !(result < 0)) && implies(endAngle - startAngle < 0, !(result > 0))
+ * @ensures same: implies(endAngle - startAngle === 0, result === 0)
+ */
+const getDeltaAngle = (startAngle: float64, endAngle: float64) => {
   const sign = mathSign(endAngle - startAngle);
   const deltaAngle = Math.min(Math.abs(endAngle - startAngle), 360);
 

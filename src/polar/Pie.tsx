@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import { MutableRefObject, ReactElement, ReactNode, SVGProps, useMemo, useRef } from 'react';
 import get from 'es-toolkit/compat/get';
@@ -788,7 +789,12 @@ const parseCoordinateOfPie = (pieSettings: PieSettings, offset: ChartOffsetInter
   return { cx, cy, innerRadius, outerRadius, maxRadius };
 };
 
-const parseDeltaAngle = (startAngle: number, endAngle: number) => {
+/**
+ * @ensures limit: !(result > 360) && !(result < -360)
+ * @ensures sign: implies(endAngle - startAngle > 0, !(result < 0)) && implies(endAngle - startAngle < 0, !(result > 0))
+ * @ensures same: implies(endAngle - startAngle === 0, result === 0)
+ */
+const parseDeltaAngle = (startAngle: float64, endAngle: float64) => {
   const sign = mathSign(endAngle - startAngle);
   const deltaAngle = Math.min(Math.abs(endAngle - startAngle), 360);
 
