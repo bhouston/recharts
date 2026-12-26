@@ -129,6 +129,9 @@ export type TextVerticalAnchor = 'start' | 'middle' | 'end';
  */
 export type RenderableText = string | number | boolean | null | undefined;
 
+/**
+ * @ensures text: result === (val === null || val === undefined || typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean')
+ */
 export function isRenderableText(val: unknown): val is RenderableText {
   return isNullish(val) || typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean';
 }

@@ -283,6 +283,9 @@ const getLabel = (props: Props): RenderableText => {
   return label;
 };
 
+/**
+ * @ensures function: result === (typeof content === 'function')
+ */
 export const isLabelContentAFunction = (content: unknown): content is (props: Props) => React.ReactNode => {
   return content != null && typeof content === 'function';
 };

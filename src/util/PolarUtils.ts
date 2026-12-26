@@ -1,10 +1,21 @@
+import type { float64 } from '@rattlescript/core';
 import { ChartOffsetInternal, RelativePointer, Coordinate, PolarViewBoxRequired, RangeObj } from './types';
 
 export const RADIAN = Math.PI / 180;
 
-export const degreeToRadian = (angle: number) => (angle * Math.PI) / 180;
+/**
+ * @ensures zero: implies(angle === 0, result === 0)
+ * @ensures half: implies(angle === 180, result === Math.PI)
+ * @ensures sign: implies(angle >= 0, result >= 0)
+ */
+export const degreeToRadian = (angle: float64) => (angle * Math.PI) / 180;
 
-export const radianToDegree = (angleInRadian: number) => (angleInRadian * 180) / Math.PI;
+/**
+ * @ensures zero: implies(angleInRadian === 0, result === 0)
+ * @ensures half: implies(angleInRadian === Math.PI, result === 180)
+ * @ensures sign: implies(angleInRadian >= 0, result >= 0)
+ */
+export const radianToDegree = (angleInRadian: float64) => (angleInRadian * 180) / Math.PI;
 
 export const polarToCartesian = (cx: number, cy: number, radius: number, angle: number): Coordinate => ({
   x: cx + Math.cos(-RADIAN * angle) * radius,

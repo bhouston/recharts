@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 /**
  * Zoom viewport math.
  *
@@ -25,8 +26,8 @@
  * scales because it is expressed relative to the axis itself.
  */
 export type AxisViewport = {
-  startRatio: number;
-  endRatio: number;
+  startRatio: float64;
+  endRatio: float64;
 };
 
 /**
@@ -58,8 +59,12 @@ const EPSILON = 1e-9;
 
 /**
  * Clamps a single ratio into the `[0, 1]` range. `NaN` collapses to `0`.
+ * @ensures range: 0 <= result && result <= 1
+ * @ensures inside: implies(0 <= ratio && ratio <= 1, result === ratio)
+ * @ensures below: implies(!(ratio > 0), result === 0)
+ * @ensures above: implies(ratio > 1, result === 1)
  */
-export function clampRatio(ratio: number): number {
+export function clampRatio(ratio: float64): float64 {
   if (Number.isNaN(ratio)) {
     return 0;
   }
@@ -75,14 +80,19 @@ export function clampRatio(ratio: number): number {
 /**
  * The visible fraction of the axis, i.e. `endRatio - startRatio`.
  * A width of `1` means the whole axis is visible; smaller values mean a deeper zoom.
+ * @ensures width: Object.is(result, viewport.endRatio - viewport.startRatio)
+ * @ensures valid: implies(0 <= viewport.startRatio && viewport.startRatio <= viewport.endRatio && viewport.endRatio <= 1, 0 <= result && result <= 1)
  */
-export function getViewportWidth(viewport: AxisViewport): number {
+export function getViewportWidth(viewport: AxisViewport): float64 {
   return viewport.endRatio - viewport.startRatio;
 }
 
 /**
  * Returns `true` when the viewport covers (approximately) the whole axis,
  * i.e. when the axis is not zoomed at all.
+ * @ensures full: implies(viewport.startRatio === 0 && viewport.endRatio === 1, result)
+ * @ensures near: implies(result, viewport.startRatio <= 1e-9 && viewport.endRatio >= 0.999)
+ * @ensures zoomed: implies(viewport.startRatio >= 0.001 || viewport.endRatio <= 0.999, !result)
  */
 export function isFullViewport(viewport: AxisViewport): boolean {
   return viewport.startRatio <= EPSILON && viewport.endRatio >= 1 - EPSILON;
@@ -91,6 +101,8 @@ export function isFullViewport(viewport: AxisViewport): boolean {
 /**
  * Returns `true` when two viewports are equal within a small tolerance. Used to break controlled
  * vs internal-state update loops where floating-point drift would otherwise make them differ.
+ * @ensures same: implies(Number.isFinite(a.startRatio) && Number.isFinite(a.endRatio) && a.startRatio === b.startRatio && a.endRatio === b.endRatio, result)
+ * @ensures near: implies(result, Math.abs(a.startRatio - b.startRatio) < 1e-6 && Math.abs(a.endRatio - b.endRatio) < 1e-6)
  */
 export function viewportsEqual(a: AxisViewport, b: AxisViewport): boolean {
   return Math.abs(a.startRatio - b.startRatio) < 1e-6 && Math.abs(a.endRatio - b.endRatio) < 1e-6;

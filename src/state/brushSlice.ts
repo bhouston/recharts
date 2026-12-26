@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { createSlice, PayloadAction, Reducer } from '@reduxjs/toolkit';
 import { Padding } from '../util/types';
 
@@ -6,10 +7,10 @@ import { Padding } from '../util/types';
  * Other properties are nullable and will be computed from offsets and margins if they are not set.
  */
 export type BrushSettings = {
-  x: number | undefined;
-  y: number | undefined;
-  width: number | undefined;
-  height: number;
+  x: float64 | undefined;
+  y: float64 | undefined;
+  width: float64 | undefined;
+  height: float64;
   padding: Padding;
 };
 

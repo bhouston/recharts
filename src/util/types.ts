@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import {
   AnimationEvent,
   AriaAttributes,
@@ -695,13 +696,13 @@ export type OffsetHorizontal = {
  * If you are looking for this information, instead import `ChartOffset` or `PlotArea` from `recharts`.
  */
 export type ChartOffsetInternal = {
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-  width: number;
-  height: number;
-  brushBottom: number;
+  top: float64;
+  bottom: float64;
+  left: float64;
+  right: float64;
+  width: float64;
+  height: float64;
+  brushBottom: float64;
 };
 
 /**
@@ -1522,8 +1523,8 @@ export type TouchPointer = HTMLTouchPointer | SVGTouchPointer;
  * @public
  */
 export interface RelativePointer {
-  relativeX: number;
-  relativeY: number;
+  relativeX: float64;
+  relativeY: float64;
 }
 
 /**

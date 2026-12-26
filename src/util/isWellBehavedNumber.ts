@@ -1,7 +1,15 @@
-export function isWellBehavedNumber(n: unknown): n is number {
+import type { float64 } from '@rattlescript/core';
+/**
+ * @ensures number: implies(typeof n === 'number', result === Number.isFinite(n))
+ * @ensures other: implies(typeof n !== 'number', !result)
+ */
+export function isWellBehavedNumber(n: unknown): n is float64 {
   return Number.isFinite(n);
 }
 
-export function isPositiveNumber(n: unknown): n is number {
+/**
+ * @ensures result === (typeof n === 'number' && Number.isFinite(n) && n > 0)
+ */
+export function isPositiveNumber(n: unknown): n is float64 {
   return typeof n === 'number' && n > 0 && Number.isFinite(n);
 }

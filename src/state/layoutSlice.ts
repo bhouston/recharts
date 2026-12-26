@@ -1,16 +1,17 @@
+import type { float64 } from '@rattlescript/core';
 import { createSlice, PayloadAction, Reducer } from '@reduxjs/toolkit';
 import { LayoutType, Margin, Size } from '../util/types';
 
 type ChartLayoutState = {
   layoutType: LayoutType;
-  width: number;
-  height: number;
+  width: float64;
+  height: float64;
   margin: Margin;
   /**
    * How much is the chart zoomed in.
    * Used for scaling the mouse coordinates to the chart coordinates.
    */
-  scale: number;
+  scale: float64;
 };
 
 const initialState: ChartLayoutState = {

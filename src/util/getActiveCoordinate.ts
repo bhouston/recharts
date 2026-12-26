@@ -92,6 +92,9 @@ export const getActivePolarCoordinate = (
   };
 };
 
+/**
+ * @ensures inside: result === (offset.left <= pointer.relativeX && pointer.relativeX <= offset.left + offset.width && offset.top <= pointer.relativeY && pointer.relativeY <= offset.top + offset.height)
+ */
 export function isInCartesianRange(pointer: RelativePointer, offset: ChartOffsetInternal): boolean {
   const { relativeX: x, relativeY: y } = pointer;
   return x >= offset.left && x <= offset.left + offset.width && y >= offset.top && y <= offset.top + offset.height;

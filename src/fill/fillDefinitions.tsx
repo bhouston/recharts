@@ -1,3 +1,4 @@
+import type { int } from '@rattlescript/core';
 import * as React from 'react';
 import { ComponentType, ReactNode, useMemo } from 'react';
 import { useUniqueId } from '../util/useUniqueId';
@@ -30,6 +31,7 @@ function getTileScale(bounds: RechartsFillDefinitionProps['bounds'], tileSize: n
 /**
  * Returns the `fill` attribute that references a fill definition.
  * @param id the id given to the definition
+ * @ensures result === 'url(#' + id + ')'
  */
 export function getFillUrl(id: string): string {
   return `url(#${id})`;
@@ -144,6 +146,7 @@ export function splitFill(fill: string | RechartsFill | undefined): {
 /**
  * DOM id of the fill definition of a graphical item.
  * @param id id of the graphical item
+ * @ensures result === id + '-fill'
  */
 export function getSeriesFillId(id: string): string {
   return `${id}-fill`;
@@ -219,8 +222,9 @@ export function readEntryFill(entry: unknown): {
  * DOM id of the fill definition of one data entry of a graphical item.
  * @param id id of the graphical item
  * @param index index of the data entry
+ * @ensures result === id + '-fill-' + String(index)
  */
-export function getEntryFillId(id: string, index: number): string {
+export function getEntryFillId(id: string, index: int): string {
   return `${id}-fill-${index}`;
 }
 

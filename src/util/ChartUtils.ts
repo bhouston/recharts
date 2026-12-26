@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import sortBy from 'es-toolkit/compat/sortBy';
 import get from 'es-toolkit/compat/get';
 
@@ -137,6 +138,12 @@ export const appendOffsetOfLegend = (
   return offset;
 };
 
+/**
+ * @ensures horizontal: implies(layout === 'horizontal', result === (axisType === 'xAxis'))
+ * @ensures vertical: implies(layout === 'vertical', result === (axisType === 'yAxis'))
+ * @ensures centric: implies(layout === 'centric', result === (axisType === 'angleAxis'))
+ * @ensures radial: implies(layout === 'radial', result === (axisType === 'radiusAxis'))
+ */
 export const isCategoricalAxis = (layout: LayoutType, axisType: AxisType) =>
   (layout === 'horizontal' && axisType === 'xAxis') ||
   (layout === 'vertical' && axisType === 'yAxis') ||
@@ -769,10 +776,14 @@ export function getTooltipNameProp(
   return undefined;
 }
 
+/**
+ * @ensures horizontal: implies(layout === 'horizontal', Object.is(result, coordinate.relativeX))
+ * @ensures vertical: implies(layout === 'vertical', Object.is(result, coordinate.relativeY))
+ */
 export const calculateCartesianTooltipPos = (
   coordinate: RelativePointer,
   layout: CartesianLayout,
-): number | undefined => {
+): float64 | undefined => {
   if (layout === 'horizontal') {
     return coordinate.relativeX;
   }

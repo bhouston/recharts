@@ -1,3 +1,4 @@
+import type { float64, int } from '@rattlescript/core';
 import { InverseScaleFunction } from '../../hooks';
 import { CustomScaleDefinition } from './CustomScaleDefinition';
 
@@ -10,12 +11,22 @@ import { CustomScaleDefinition } from './CustomScaleDefinition';
  * @param haystack Sorted array of numbers
  * @param needle Number to find the insertion index for
  * @returns Index where x would fit in array a
+ * @requires haystack.length > 0
+ * @ensures place: 0 <= result && result <= haystack.length
+ * @ensures before: implies(haystack[0] < haystack[haystack.length - 1] && result > 0, haystack[result - 1] < needle)
+ * @ensures at: implies(haystack[0] < haystack[haystack.length - 1] && result < haystack.length, !(haystack[result] < needle))
+ * @ensures beforeDown: implies(haystack.length > 0 && !(haystack[0] < haystack[haystack.length - 1]) && result > 0, haystack[result - 1] > needle)
+ * @ensures atDown: implies(haystack.length > 0 && !(haystack[0] < haystack[haystack.length - 1]) && result < haystack.length, !(haystack[result] > needle))
  */
-export function bisect(haystack: ReadonlyArray<number>, needle: number): number {
+export function bisect(haystack: ReadonlyArray<float64>, needle: float64): int {
   let lo = 0;
   let hi = haystack.length;
   const ascending = haystack[0]! < haystack[haystack.length - 1]!;
 
+  /** @invariant 0 <= lo && lo <= hi && hi <= haystack.length
+   * @invariant implies(lo > 0, ascending ? haystack[lo - 1] < needle : haystack[lo - 1] > needle)
+   * @invariant implies(hi < haystack.length, ascending ? !(haystack[hi] < needle) : !(haystack[hi] > needle))
+   * @decreases hi - lo */
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2);
     if (ascending ? haystack[mid]! < needle : haystack[mid]! > needle) {

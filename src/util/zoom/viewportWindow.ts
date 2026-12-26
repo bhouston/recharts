@@ -1,12 +1,13 @@
+import type { float64 } from '@rattlescript/core';
 import { ZoomState } from '../../state/zoomSlice';
 import { AxisViewport, clampRatio, clampViewport, getViewportWidth, panViewport } from './viewport';
 import { ZoomLimits } from './zoomActions';
 
 export type ViewportWindowArea = {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
+  x: float64;
+  y: float64;
+  width: float64;
+  height: float64;
 };
 
 export type ViewportWindowFlipped = {
@@ -164,11 +165,15 @@ export function resizeZoomStateRect(
   return rectToZoomState({ x: left, y: top, width: right - left, height: bottom - top }, area, flipped);
 }
 
+/**
+ * @ensures outside: implies(!(rect.x <= x && x <= rect.x + rect.width && rect.y <= y && y <= rect.y + rect.height), result === 'outside')
+ * @ensures inside: implies(rect.x <= x && x <= rect.x + rect.width && rect.y <= y && y <= rect.y + rect.height, result !== 'outside')
+ */
 export function hitTestViewportWindow(
   rect: ViewportWindowRect,
-  x: number,
-  y: number,
-  handleSize = 8,
+  x: float64,
+  y: float64,
+  handleSize: float64 = 8,
 ): ViewportWindowHit {
   const left = rect.x;
   const right = rect.x + rect.width;
