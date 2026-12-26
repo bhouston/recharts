@@ -454,6 +454,9 @@ const selectTooltipEventType: (state: RechartsRootState) => TooltipEventType | u
     combineTooltipEventType(settings.shared, defaultTooltipEventType, validateTooltipEventType),
 );
 
+/**
+ * @ensures result === state.tooltip.settings.trigger
+ */
 const selectTooltipTrigger = (state: RechartsRootState) => state.tooltip.settings.trigger;
 
 const selectDefaultIndex: (state: RechartsRootState) => TooltipIndex | undefined = state =>

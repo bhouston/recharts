@@ -19,6 +19,9 @@ function chooseAppropriateMouseInteraction(
   return tooltipState.itemInteraction.hover;
 }
 
+/**
+ * @ensures result === (tooltipInteractionState.index !== null && tooltipInteractionState.index !== undefined)
+ */
 function hasBeenActivePreviously(tooltipInteractionState: TooltipInteractionState): boolean {
   return tooltipInteractionState.index != null;
 }

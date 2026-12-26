@@ -66,6 +66,9 @@ const selectZAxis = (
   zAxisId: AxisId,
 ): ZAxisWithScale | undefined => selectZAxisWithScale(state, 'zAxis', zAxisId, false);
 
+/**
+ * @ensures result === id
+ */
 const pickScatterId = (
   _state: RechartsRootState,
   _xAxisId: AxisId,

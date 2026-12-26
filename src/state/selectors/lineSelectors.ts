@@ -32,6 +32,9 @@ const selectBandSize = createSelector(
   },
 );
 
+/**
+ * @ensures result === id
+ */
 const pickLineId = (
   _state: RechartsRootState,
   _xAxisId: AxisId,

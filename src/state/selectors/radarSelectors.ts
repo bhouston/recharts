@@ -126,6 +126,9 @@ export const selectAngleAxisWithScaleAndViewport: (
   },
 );
 
+/**
+ * @ensures result === radarId
+ */
 const pickId = (
   _state: RechartsRootState,
   _radiusAxisId: AxisId,

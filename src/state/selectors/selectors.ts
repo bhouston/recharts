@@ -52,17 +52,26 @@ export const useChartName = (): string | undefined => {
   return useAppSelector(selectChartName);
 };
 
+/**
+ * @ensures result === tooltipEventType
+ */
 const pickTooltipEventType = (
   _state: RechartsRootState,
   tooltipEventType: TooltipEventType | undefined,
 ): TooltipEventType | undefined => tooltipEventType;
 
+/**
+ * @ensures result === trigger
+ */
 const pickTrigger = (
   _state: RechartsRootState,
   _tooltipEventType: TooltipEventType | undefined,
   trigger: TooltipTrigger,
 ): TooltipTrigger => trigger;
 
+/**
+ * @ensures result === defaultIndex
+ */
 const pickDefaultIndex = (
   _state: RechartsRootState,
   _tooltipEventType: TooltipEventType | undefined,

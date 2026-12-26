@@ -29,8 +29,14 @@ import { combineStackedData } from './combiners/combineStackedData';
 import { selectXAxisIdFromGraphicalItemId, selectYAxisIdFromGraphicalItemId } from './graphicalItemSelectors';
 import { combineBarPosition } from './combiners/combineBarPosition';
 
+/**
+ * @ensures result === isPanorama
+ */
 const pickIsPanorama = (_state: RechartsRootState, _id: GraphicalItemId, isPanorama: boolean): boolean => isPanorama;
 
+/**
+ * @ensures result === id
+ */
 const pickBarId = (_state: RechartsRootState, id: GraphicalItemId): GraphicalItemId => id;
 
 const selectSynchronisedBarSettings: (state: RechartsRootState, id: GraphicalItemId) => BarSettings | undefined =

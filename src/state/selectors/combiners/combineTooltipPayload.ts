@@ -24,6 +24,10 @@ type TooltipPayloadItemLike = {
   stroke: string | undefined;
 };
 
+/**
+ * @ensures kept: implies(typeof value === 'string' || typeof value === 'number', Object.is(result, value))
+ * @ensures other: implies(typeof value !== 'string' && typeof value !== 'number', result === undefined)
+ */
 function parseName(value: unknown): TooltipEntrySettings['name'] {
   if (typeof value === 'string' || typeof value === 'number') {
     return value;
@@ -48,6 +52,10 @@ function parseDataKey(value: unknown): DataKey<any> | undefined {
   return undefined;
 }
 
+/**
+ * @ensures kept: implies(typeof value === 'string', result === value)
+ * @ensures other: implies(typeof value !== 'string', result === undefined)
+ */
 function parseColor(value: unknown): string | undefined {
   if (typeof value === 'string') {
     return value;

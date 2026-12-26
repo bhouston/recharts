@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { createSelector } from 'reselect';
 import range from 'es-toolkit/compat/range';
 import { selectChartLayout } from '../../context/chartLayoutContext';
@@ -1821,8 +1822,14 @@ function compareIds(a: CartesianAxisSettings, b: CartesianAxisSettings) {
   return 0;
 }
 
+/**
+ * @ensures Object.is(result, orientation)
+ */
 const pickAxisOrientation = <T>(_state: RechartsRootState, orientation: T): T => orientation;
 
+/**
+ * @ensures result === mirror
+ */
 const pickMirror = (_state: RechartsRootState, _orientation: unknown, mirror: boolean): boolean => mirror;
 
 const selectAllXAxesWithOffsetType: (
@@ -1879,10 +1886,14 @@ export const selectXAxisSize: (state: RechartsRootState, xAxisId: AxisId) => Siz
 
 type AxisOffsetSteps = Record<AxisId, number>;
 
+/**
+ * @ensures top: implies(orientation === 'top', Object.is(result, offset.top))
+ * @ensures bottom: implies(orientation === 'bottom', Object.is(result, chartHeight - offset.bottom))
+ */
 const combineXAxisPositionStartingPoint = (
   offset: ChartOffsetInternal,
   orientation: XAxisOrientation,
-  chartHeight: number,
+  chartHeight: float64,
 ) => {
   switch (orientation) {
     case 'top':
@@ -1894,10 +1905,14 @@ const combineXAxisPositionStartingPoint = (
   }
 };
 
+/**
+ * @ensures left: implies(orientation === 'left', Object.is(result, offset.left))
+ * @ensures right: implies(orientation === 'right', Object.is(result, chartWidth - offset.right))
+ */
 const combineYAxisPositionStartingPoint = (
   offset: ChartOffsetInternal,
   orientation: YAxisOrientation,
-  chartWidth: number,
+  chartWidth: float64,
 ) => {
   switch (orientation) {
     case 'left':

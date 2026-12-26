@@ -9,8 +9,17 @@ import { BaseValue } from '../../cartesian/Area';
  * @ensures size: implies(state.rootProps.maxBarSize !== undefined, Object.is(result, state.rootProps.maxBarSize))
  */
 export const selectRootMaxBarSize = (state: RechartsRootState): float64 | undefined => state.rootProps.maxBarSize;
+/**
+ * @ensures Object.is(result, state.rootProps.barGap)
+ */
 export const selectBarGap = (state: RechartsRootState): string | number => state.rootProps.barGap;
+/**
+ * @ensures Object.is(result, state.rootProps.barCategoryGap)
+ */
 export const selectBarCategoryGap = (state: RechartsRootState): string | number => state.rootProps.barCategoryGap;
+/**
+ * @ensures Object.is(result, state.rootProps.barSize)
+ */
 export const selectRootBarSize = (state: RechartsRootState): string | number | undefined => state.rootProps.barSize;
 /**
  * @ensures result === state.rootProps.stackOffset

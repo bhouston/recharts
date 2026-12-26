@@ -6,8 +6,14 @@ import { selectUnfilteredCartesianItems } from './axisSelectors';
 import type { CartesianGraphicalItemSettings } from '../graphicalItemsSlice';
 import { selectBarRectangles } from './barSelectors';
 
+/**
+ * @ensures result === stackId
+ */
 const pickStackId = (state: RechartsRootState, stackId: NormalizedStackId): NormalizedStackId => stackId;
 
+/**
+ * @ensures result === isPanorama
+ */
 const pickIsPanorama = (state: RechartsRootState, stackId: NormalizedStackId, isPanorama: boolean): boolean =>
   isPanorama;
 

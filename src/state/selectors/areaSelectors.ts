@@ -60,6 +60,9 @@ const selectBandSize = createSelector(
   },
 );
 
+/**
+ * @ensures result === id
+ */
 const pickAreaId = (_state: RechartsRootState, id: GraphicalItemId): GraphicalItemId => id;
 
 /*
@@ -81,6 +84,9 @@ const selectSynchronisedAreaSettings: (
     graphicalItems.filter(item => item.type === 'area').find(item => item.id === id),
 );
 
+/**
+ * @ensures result === (state.layout.layoutType === 'horizontal' ? 'yAxis' : 'xAxis')
+ */
 const selectNumericalAxisType = (state: RechartsRootState): 'xAxis' | 'yAxis' => {
   const layout = selectChartLayout(state);
   const isXAxisCategorical = isCategoricalAxis(layout, 'xAxis');
