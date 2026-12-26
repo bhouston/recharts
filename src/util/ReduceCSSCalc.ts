@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { isNan } from './DataUtils';
 
 /*
@@ -29,7 +30,10 @@ function isSupportedUnit(unit: string): unit is SupportedUnits {
 
 const STR_NAN = 'NaN';
 
-function convertToPx(value: number, unit: SupportedUnits): number {
+/**
+ * @ensures unknown: Number.isNaN(value) === Number.isNaN(result)
+ */
+function convertToPx(value: float64, unit: SupportedUnits): float64 {
   return value * CONVERSION_RATES[unit];
 }
 

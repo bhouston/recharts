@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import type { CanvasPath_D3Shape as D3CanvasPath, SymbolType as D3SymbolType } from 'victory-vendor/d3-shape';
 
 const TAU = 2 * Math.PI;
@@ -6,8 +7,10 @@ const EPSILON = 1e-6;
 /**
  * Rounds to 3 decimal places, the same as d3 symbols do.
  * @param value the number to round
+ * @ensures rounded: Object.is(result, Math.round(value * 1000) / 1000)
+ * @ensures sign: implies(value >= 0, result >= 0)
  */
-function round(value: number): number {
+function round(value: float64): float64 {
   return Math.round(value * 1000) / 1000;
 }
 

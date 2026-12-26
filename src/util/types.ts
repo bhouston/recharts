@@ -144,8 +144,8 @@ export type AllowInDimension = {
  * @public
  */
 export interface Coordinate {
-  x: number;
-  y: number;
+  x: float64;
+  y: float64;
 }
 
 export interface NullableCoordinate {
@@ -1240,11 +1240,11 @@ export type TooltipEventType = 'axis' | 'item';
 export interface SankeyNode {
   // node attributes
   dx: number;
-  dy: number;
+  dy: float64;
   name: string;
   value: any;
   x: number;
-  y: number;
+  y: float64;
   // tree attributes
   depth: number;
   targetNodes: number[];
@@ -1262,7 +1262,7 @@ export interface SankeyLink {
   ty: number;
 }
 
-export type Size = { width: number; height: number };
+export type Size = { width: float64; height: float64 };
 
 /**
  * These are the props we are going to pass to an `activeDot` or `dot` if it is a function or a custom Component

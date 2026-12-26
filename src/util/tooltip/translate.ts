@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { CSSProperties } from 'react';
 import { clsx } from '../clsx';
 import { isNumber } from '../DataUtils';
@@ -41,13 +42,16 @@ export function getTooltipCSSClassName({
  * For example, the tooltip keeps its last coordinate after the mouse leaves the chart.
  * If the chart then gets smaller, that coordinate can be after the new end of the viewBox.
  * Without the end edge, the hidden tooltip stays there and makes the page scroll.
+ * @ensures start: !(result < viewBoxStart)
+ * @ensures inside: implies(viewBoxDimension !== undefined && viewBoxStart <= translate && translate <= viewBoxStart + viewBoxDimension - tooltipDimension, result === translate)
+ * @ensures free: implies(viewBoxDimension === undefined || tooltipDimension > viewBoxDimension, Object.is(result, Math.max(translate, viewBoxStart)))
  */
 function clampToViewBox(
-  translate: number,
-  viewBoxStart: number,
-  viewBoxDimension: number | undefined,
-  tooltipDimension: number,
-): number {
+  translate: float64,
+  viewBoxStart: float64,
+  viewBoxDimension: float64 | undefined,
+  tooltipDimension: float64,
+): float64 {
   if (viewBoxDimension != null && tooltipDimension <= viewBoxDimension) {
     const maxTranslate = viewBoxStart + viewBoxDimension - tooltipDimension;
     return Math.max(Math.min(translate, maxTranslate), viewBoxStart);

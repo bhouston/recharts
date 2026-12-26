@@ -40,6 +40,10 @@ const propsToShallowCompare = new Set<string>([
  * @param x first value to compare
  * @param y second value to compare
  * return true if the same, false if different
+ * @ensures same: implies(x === y, result)
+ * @ensures bothNaN: implies(typeof x === 'number' && typeof y === 'number' && Number.isNaN(x) && Number.isNaN(y), result)
+ * @ensures empty: implies((x === null || x === undefined) && (y === null || y === undefined), result)
+ * @ensures different: implies(typeof x === 'string' && typeof y === 'string' && x !== y, !result)
  */
 function sameValueZero(x: unknown, y: unknown): boolean {
   if (x == null && y == null) {

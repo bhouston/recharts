@@ -75,7 +75,10 @@ const formatAngleOfSector = ({ startAngle, endAngle }: PolarViewBoxRequired) => 
   };
 };
 
-const reverseFormatAngleOfSector = (angle: number, { startAngle, endAngle }: PolarViewBoxRequired): number => {
+/**
+ * @ensures turns: Object.is(result, angle + Math.min(Math.floor(startAngle / 360), Math.floor(endAngle / 360)) * 360)
+ */
+const reverseFormatAngleOfSector = (angle: float64, { startAngle, endAngle }: PolarViewBoxRequired): float64 => {
   const startCnt = Math.floor(startAngle / 360);
   const endCnt = Math.floor(endAngle / 360);
   const min = Math.min(startCnt, endCnt);

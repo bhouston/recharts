@@ -24,7 +24,13 @@ export type ViewportWindowHit = ViewportWindowHandle | 'outside';
 
 const MIN_PIXEL_SIZE = 1;
 
-function clampPixel(value: number, start: number, length: number): number {
+/**
+ * @ensures inside: implies(start <= value && value <= start + length, result === value)
+ * @ensures limit: !(result > start + length)
+ * @ensures below: implies(value < start && start <= start + length, result === start)
+ * @ensures above: implies(value > start + length && start <= start + length, result === start + length)
+ */
+function clampPixel(value: float64, start: float64, length: float64): float64 {
   return Math.min(Math.max(value, start), start + length);
 }
 

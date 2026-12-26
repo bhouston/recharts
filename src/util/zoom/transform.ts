@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { Coordinate } from '../types';
 import { AxisViewport, clampViewport, FULL_VIEWPORT, getViewportWidth, isFullViewport } from './viewport';
 
@@ -31,7 +32,10 @@ const cameraZoomModes: Readonly<Partial<Record<string, CameraZoomMode>>> = {
   Treemap: 'independent',
 };
 
-function getViewportCenter(viewport: AxisViewport): number {
+/**
+ * @ensures center: Object.is(result, (viewport.startRatio + viewport.endRatio) / 2)
+ */
+function getViewportCenter(viewport: AxisViewport): float64 {
   return (viewport.startRatio + viewport.endRatio) / 2;
 }
 
