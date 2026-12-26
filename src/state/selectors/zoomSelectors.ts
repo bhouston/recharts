@@ -16,6 +16,8 @@ export const selectAxisViewport = (state: RechartsRootState, dimension: ZoomDime
 /**
  * Returns `true` when the chart is zoomed on either dimension, `false` when fully zoomed out.
  * Useful as a cheap gate before doing any zoom-related work.
+ * @ensures full: implies(state.zoom.x.startRatio === 0 && state.zoom.x.endRatio === 1 && state.zoom.y.startRatio === 0 && state.zoom.y.endRatio === 1, !result)
+ * @ensures zoomed: implies(state.zoom.x.startRatio >= 0.001 || state.zoom.x.endRatio <= 0.999 || state.zoom.y.startRatio >= 0.001 || state.zoom.y.endRatio <= 0.999, result)
  */
 export const selectIsZoomed = (state: RechartsRootState): boolean =>
   !isFullViewport(state.zoom.x) || !isFullViewport(state.zoom.y);
@@ -27,4 +29,7 @@ export const selectIsZoomed = (state: RechartsRootState): boolean =>
  */
 export const selectSharedZoomLimits = (state: RechartsRootState) => state.zoomSettings.limits;
 
+/**
+ * @ensures result === state.zoomSettings.axis
+ */
 export const selectSharedZoomAxis = (state: RechartsRootState) => state.zoomSettings.axis;

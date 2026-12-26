@@ -3,6 +3,9 @@ import { TooltipEventType } from '../../util/types';
 import { useAppSelector } from '../hooks';
 import { SharedTooltipSettings } from '../tooltipSlice';
 
+/**
+ * @ensures result === state.options.defaultTooltipEventType
+ */
 export const selectDefaultTooltipEventType = (state: RechartsRootState): TooltipEventType =>
   state.options.defaultTooltipEventType;
 export const selectValidateTooltipEventTypes = (

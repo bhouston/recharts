@@ -591,6 +591,11 @@ export const selectSortedDataPoints: (
   return appliedData?.map(item => item.value).sort(sortBy);
 });
 
+/**
+ * @ensures x: implies(axisType === 'xAxis', result === (errorBar.direction === 'x'))
+ * @ensures y: implies(axisType === 'yAxis', result === (errorBar.direction === 'y'))
+ * @ensures other: implies(axisType !== 'xAxis' && axisType !== 'yAxis', !result)
+ */
 export function isErrorBarRelevantForAxisType(axisType: AllAxisTypes, errorBar: ErrorBarsSettings): boolean {
   switch (axisType) {
     case 'xAxis':
