@@ -40,5 +40,8 @@ export const selectChartName = (state: RechartsRootState) => state.options.chart
 export const selectSyncId = (state: RechartsRootState) => state.rootProps.syncId;
 export const selectSyncMethod = (state: RechartsRootState): SyncMethod => state.rootProps.syncMethod;
 export const selectEventEmitter = (state: RechartsRootState) => state.options.eventEmitter;
+/**
+ * @ensures same: Object.is(result, state.rootProps.baseValue)
+ */
 export const selectChartBaseValue: (state: RechartsRootState) => BaseValue | undefined = (state: RechartsRootState) =>
   state.rootProps.baseValue;

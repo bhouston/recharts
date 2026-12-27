@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import * as React from 'react';
 import { ReactElement, useEffect } from 'react';
 import { clsx } from '../util/clsx';
@@ -157,7 +158,12 @@ export type Props<
  */
 type StringFillProps = Omit<Props, 'fill'> & { fill?: string };
 
-const toCoordinate = (x: number | undefined, y: number | undefined): Coordinate | null =>
+/**
+ * @ensures missing: implies(x === undefined || y === undefined, result === null)
+ * @ensures kept: implies(result !== null, result.x === x && result.y === y)
+ * @ensures finite: implies(typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y), result !== null)
+ */
+const toCoordinate = (x: float64 | undefined, y: float64 | undefined): Coordinate | null =>
   isWellBehavedNumber(x) && isWellBehavedNumber(y) ? { x, y } : null;
 
 const getRect = (

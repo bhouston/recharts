@@ -49,6 +49,10 @@ export const selectMaxBarSize: (_state: RechartsRootState, id: GraphicalItemId) 
   (barSettings: BarSettings | undefined) => barSettings?.maxBarSize,
 );
 
+/**
+ * @ensures none: implies(cells === undefined, result === undefined)
+ * @ensures same: implies(cells !== undefined, result !== undefined && result.length === cells.length && result.every((cell, index) => cell === cells[index]))
+ */
 const pickCells = (
   _state: RechartsRootState,
   _id: GraphicalItemId,

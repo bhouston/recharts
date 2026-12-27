@@ -2,6 +2,12 @@ import { noInteraction, TooltipIndex, TooltipInteractionState, TooltipState } fr
 import { TooltipEventType } from '../../../util/types';
 import { TooltipTrigger } from '../../../chart/types';
 
+/**
+ * @ensures axisClick: implies(tooltipEventType === 'axis' && trigger === 'click', result !== undefined && result.active === tooltipState.axisInteraction.click.active && result.index === tooltipState.axisInteraction.click.index && result.graphicalItemId === tooltipState.axisInteraction.click.graphicalItemId)
+ * @ensures axisHover: implies(tooltipEventType === 'axis' && trigger !== 'click', result !== undefined && result.active === tooltipState.axisInteraction.hover.active && result.index === tooltipState.axisInteraction.hover.index && result.graphicalItemId === tooltipState.axisInteraction.hover.graphicalItemId)
+ * @ensures itemClick: implies(tooltipEventType !== 'axis' && trigger === 'click', result !== undefined && result.active === tooltipState.itemInteraction.click.active && result.index === tooltipState.itemInteraction.click.index && result.graphicalItemId === tooltipState.itemInteraction.click.graphicalItemId)
+ * @ensures itemHover: implies(tooltipEventType !== 'axis' && trigger !== 'click', result !== undefined && result.active === tooltipState.itemInteraction.hover.active && result.index === tooltipState.itemInteraction.hover.index && result.graphicalItemId === tooltipState.itemInteraction.hover.graphicalItemId)
+ */
 function chooseAppropriateMouseInteraction(
   tooltipState: TooltipState,
   tooltipEventType: TooltipEventType,

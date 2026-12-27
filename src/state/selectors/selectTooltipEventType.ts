@@ -12,6 +12,11 @@ export const selectValidateTooltipEventTypes = (
   state: RechartsRootState,
 ): ReadonlyArray<TooltipEventType> | undefined => state.options.validateTooltipEventTypes;
 
+/**
+ * @ensures unset: implies(shared === undefined || validateTooltipEventTypes === undefined, result === defaultTooltipEventType)
+ * @ensures axis: implies(shared === true && validateTooltipEventTypes !== undefined, result === (validateTooltipEventTypes.includes('axis') ? 'axis' : defaultTooltipEventType))
+ * @ensures item: implies(shared === false && validateTooltipEventTypes !== undefined, result === (validateTooltipEventTypes.includes('item') ? 'item' : defaultTooltipEventType))
+ */
 export function combineTooltipEventType(
   shared: SharedTooltipSettings,
   defaultTooltipEventType: TooltipEventType,

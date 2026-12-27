@@ -10,6 +10,10 @@ import { Coordinate } from '../util/types';
 import { svgPropertiesAndEvents } from '../util/svgPropertiesAndEvents';
 import { roundTemplateLiteral } from '../util/round';
 
+/**
+ * @ensures missing: implies(point === undefined, !result)
+ * @ensures number: implies(point !== undefined, result === (!Number.isNaN(point.x) && !Number.isNaN(point.y)))
+ */
 const isValidatePoint = (point: Coordinate | undefined): point is Coordinate => {
   return point != null && point.x === +point.x && point.y === +point.y;
 };

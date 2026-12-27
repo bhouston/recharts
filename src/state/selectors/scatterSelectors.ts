@@ -77,6 +77,10 @@ const pickScatterId = (
   id: GraphicalItemId,
 ) => id;
 
+/**
+ * @ensures none: implies(cells === undefined, result === undefined)
+ * @ensures same: implies(cells !== undefined, result !== undefined && result.length === cells.length && result.every((cell, index) => cell === cells[index]))
+ */
 const pickCells = (
   _state: RechartsRootState,
   _xAxisId: AxisId,
@@ -86,6 +90,9 @@ const pickCells = (
   cells: ReadonlyArray<ReactElement> | undefined,
 ): ReadonlyArray<ReactElement> | undefined => cells;
 
+/**
+ * @ensures same: result === seriesFill
+ */
 const pickSeriesFill = (
   _state: RechartsRootState,
   _x: AxisId,
@@ -96,6 +103,9 @@ const pickSeriesFill = (
   _isPanorama: boolean,
   seriesFill: string | undefined,
 ): string | undefined => seriesFill;
+/**
+ * @ensures same: result === seriesStroke
+ */
 const pickSeriesStroke = (
   _state: RechartsRootState,
   _x: AxisId,

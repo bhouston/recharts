@@ -4,6 +4,8 @@ import { ZoomDimension, ZoomState } from '../zoomSlice';
 
 /**
  * Selects the whole zoom state. Defaults to the full viewport on both dimensions.
+ * @ensures x: Object.is(result.x.startRatio, state.zoom.x.startRatio) && Object.is(result.x.endRatio, state.zoom.x.endRatio)
+ * @ensures y: Object.is(result.y.startRatio, state.zoom.y.startRatio) && Object.is(result.y.endRatio, state.zoom.y.endRatio)
  */
 export const selectZoom = (state: RechartsRootState): ZoomState => state.zoom;
 

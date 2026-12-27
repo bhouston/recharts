@@ -59,6 +59,10 @@ const selectChartData = (state: RechartsRootState): ChartData | undefined => sta
  */
 export const useChartData = (): ChartData | undefined => useAppSelector(selectChartData);
 
+/**
+ * @ensures start: Object.is(result.startIndex, state.chartData.dataStartIndex)
+ * @ensures end: Object.is(result.endIndex, state.chartData.dataEndIndex)
+ */
 const selectDataIndex = (state: RechartsRootState): BrushStartEndIndex => {
   const { dataStartIndex, dataEndIndex } = state.chartData;
   return { startIndex: dataStartIndex, endIndex: dataEndIndex };

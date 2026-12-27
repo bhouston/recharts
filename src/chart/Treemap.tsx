@@ -219,7 +219,12 @@ const filterRect = (
   height: node.height,
 });
 
-const insetRect = (rect: RectanglePosition, nodeInset: number): RectanglePosition => {
+/**
+ * @ensures same: implies(!(nodeInset > 0) || nodeInset === Infinity, Object.is(result.x, rect.x) && Object.is(result.y, rect.y) && Object.is(result.width, rect.width) && Object.is(result.height, rect.height))
+ * @ensures corner: implies(nodeInset > 0 && Number.isFinite(nodeInset), Object.is(result.x, rect.x + Math.min(nodeInset, rect.width / 2, rect.height / 2)) && Object.is(result.y, rect.y + Math.min(nodeInset, rect.width / 2, rect.height / 2)))
+ * @ensures size: implies(nodeInset > 0 && Number.isFinite(nodeInset), Object.is(result.width, Math.max(rect.width - Math.min(nodeInset, rect.width / 2, rect.height / 2) * 2, 0)) && Object.is(result.height, Math.max(rect.height - Math.min(nodeInset, rect.width / 2, rect.height / 2) * 2, 0)))
+ */
+const insetRect = (rect: RectanglePosition, nodeInset: float64): RectanglePosition => {
   if (!Number.isFinite(nodeInset) || nodeInset <= 0) {
     return rect;
   }

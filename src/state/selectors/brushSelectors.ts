@@ -5,6 +5,10 @@ import { selectMargin } from './containerSelectors';
 import { isNumber } from '../../util/DataUtils';
 import { BrushSettings } from '../brushSlice';
 
+/**
+ * @ensures box: Object.is(result.x, state.brush.x) && Object.is(result.y, state.brush.y) && Object.is(result.width, state.brush.width) && Object.is(result.height, state.brush.height)
+ * @ensures padding: Object.is(result.padding.top, state.brush.padding.top) && Object.is(result.padding.right, state.brush.padding.right) && Object.is(result.padding.bottom, state.brush.padding.bottom) && Object.is(result.padding.left, state.brush.padding.left)
+ */
 export const selectBrushSettings = (state: RechartsRootState): BrushSettings => state.brush;
 
 export type BrushDimensions = {

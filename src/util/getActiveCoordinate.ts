@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import {
   AxisType,
   CartesianLayout,
@@ -13,10 +14,15 @@ import { polarToCartesian } from './PolarUtils';
 import { AxisRange } from '../state/selectors/axisSelectors';
 import { mathSign } from './DataUtils';
 
+/**
+ * @ensures none: implies(!tooltipTicks.some((tick) => tick.index === activeIndex), result.x === 0 && result.y === 0)
+ * @ensures horizontal: implies(layout === 'horizontal' && tooltipTicks.some((tick) => tick.index === activeIndex), Object.is(result.y, pointer.relativeY))
+ * @ensures vertical: implies(layout === 'vertical' && tooltipTicks.some((tick) => tick.index === activeIndex), Object.is(result.x, pointer.relativeX))
+ */
 export const getActiveCartesianCoordinate = (
   layout: CartesianLayout,
   tooltipTicks: readonly TickItem[],
-  activeIndex: number | undefined,
+  activeIndex: float64 | undefined,
   pointer: RelativePointer,
 ): Coordinate => {
   const entry = tooltipTicks.find(tick => tick && tick.index === activeIndex);
