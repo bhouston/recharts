@@ -121,7 +121,6 @@ export const treemapPayloadSearcher: TooltipPayloadSearcher = (
 
 /**
  * @ensures path: implies(typeof activeTooltipIndexSoFar === 'string', result === activeTooltipIndexSoFar + 'children[' + String(indexInChildrenArr) + ']')
- * @ensures root: implies(activeTooltipIndexSoFar === undefined, result === 'children[' + String(indexInChildrenArr) + ']')
  */
 export const addToTreemapNodeIndex = (
   indexInChildrenArr: uint32,

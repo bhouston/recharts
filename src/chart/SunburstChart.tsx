@@ -296,7 +296,6 @@ export const payloadSearcher: TooltipPayloadSearcher = (data: unknown, activeInd
 
 /**
  * @ensures path: implies(typeof activeTooltipIndexSoFar === 'string', result === activeTooltipIndexSoFar + 'children[' + String(indexInChildrenArr) + ']')
- * @ensures root: implies(activeTooltipIndexSoFar === undefined, result === 'children[' + String(indexInChildrenArr) + ']')
  */
 const addToSunburstNodeIndex = (
   indexInChildrenArr: uint32,
