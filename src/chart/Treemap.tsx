@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64, uint32 } from '@rattlescript/core';
 import * as React from 'react';
 import { PureComponent, ReactNode, useCallback, useMemo, useState } from 'react';
 import omit from 'es-toolkit/compat/omit';
@@ -119,11 +119,16 @@ export const treemapPayloadSearcher: TooltipPayloadSearcher = (
   return get(data, activeIndex);
 };
 
+/**
+ * @ensures path: implies(typeof activeTooltipIndexSoFar === 'string', result === activeTooltipIndexSoFar + 'children[' + String(indexInChildrenArr) + ']')
+ * @ensures root: implies(activeTooltipIndexSoFar === undefined, result === 'children[' + String(indexInChildrenArr) + ']')
+ */
 export const addToTreemapNodeIndex = (
-  indexInChildrenArr: number,
+  indexInChildrenArr: uint32,
   activeTooltipIndexSoFar: TooltipIndex | undefined = '',
 ): TooltipIndex => {
-  return `${activeTooltipIndexSoFar}children[${indexInChildrenArr}]`;
+  // a template writes null as 'null'
+  return `${activeTooltipIndexSoFar === null ? 'null' : activeTooltipIndexSoFar}children[${indexInChildrenArr}]`;
 };
 
 const options: ChartOptions = {
@@ -202,7 +207,13 @@ export const computeNode = <DataPointType extends TreemapDataType, DataValueType
   };
 };
 
-const filterRect = (node: TreemapNode): RectanglePosition => ({
+/**
+ * @ensures corner: Object.is(result.x, node.x) && Object.is(result.y, node.y)
+ * @ensures size: Object.is(result.width, node.width) && Object.is(result.height, node.height)
+ */
+const filterRect = (
+  node: RectanglePosition,
+): { readonly x: float64; readonly y: float64; readonly width: float64; readonly height: float64 } => ({
   x: node.x,
   y: node.y,
   width: node.width,

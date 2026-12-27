@@ -116,13 +116,17 @@ export function viewportsEqual(a: AxisViewport, b: AxisViewport): boolean {
  *
  * Every public helper and every reducer runs its result through this function so the rest
  * of the codebase can assume a viewport is always well-formed.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ * @ensures full: implies(viewport.startRatio === 0 && viewport.endRatio === 1, result.startRatio === 0 && result.endRatio === 1)
  */
-export function clampViewport(viewport: AxisViewport): AxisViewport {
+export function clampViewport(viewport: AxisViewport): { readonly startRatio: float64; readonly endRatio: float64 } {
   let start = clampRatio(viewport.startRatio);
   let end = clampRatio(viewport.endRatio);
 
   if (end < start) {
-    [start, end] = [end, start];
+    const lower = end;
+    end = start;
+    start = lower;
   }
 
   if (end - start < MIN_VIEWPORT_WIDTH) {
@@ -144,12 +148,18 @@ export function clampViewport(viewport: AxisViewport): AxisViewport {
  *
  * @param viewport   the current viewport (assumed valid)
  * @param deltaRatio how far to slide, in axis fractions. Positive moves towards the end.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ * @ensures full: implies(!Number.isNaN(deltaRatio) && viewport.startRatio === 0 && viewport.endRatio === 1, result.startRatio === 0 && result.endRatio === 1)
  */
-export function panViewport(viewport: AxisViewport, deltaRatio: number): AxisViewport {
+export function panViewport(
+  viewport: AxisViewport,
+  deltaRatio: float64,
+): { readonly startRatio: float64; readonly endRatio: float64 } {
   const width = getViewportWidth(viewport);
   const maxStart = Math.max(0, 1 - width);
   const start = Math.max(0, Math.min(maxStart, viewport.startRatio + deltaRatio));
-  return clampViewport({ startRatio: start, endRatio: start + width });
+  const moved = clampViewport({ startRatio: start, endRatio: start + width });
+  return { startRatio: moved.startRatio, endRatio: moved.endRatio };
 }
 
 /**

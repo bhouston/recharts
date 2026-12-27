@@ -1,6 +1,15 @@
-import { Coordinate, RectangleCoordinate, RectanglePosition, Size } from './types';
+import type { float64 } from '@rattlescript/core';
+import { Coordinate, RectangleCoordinate, Size } from './types';
 
-export const rectWithPoints = ({ x: x1, y: y1 }: Coordinate, { x: x2, y: y2 }: Coordinate): RectanglePosition => ({
+/**
+ * @ensures corner: implies(x1 <= x2 && y1 <= y2, result.x === x1 && result.y === y1)
+ * @ensures order: implies(x2 <= x1 && y2 <= y1, result.x === x2 && result.y === y2)
+ * @ensures size: Object.is(result.width, Math.abs(x2 - x1)) && Object.is(result.height, Math.abs(y2 - y1))
+ */
+export const rectWithPoints = (
+  { x: x1, y: y1 }: Coordinate,
+  { x: x2, y: y2 }: Coordinate,
+): { readonly x: float64; readonly y: float64; readonly width: float64; readonly height: float64 } => ({
   x: Math.min(x1, x2),
   y: Math.min(y1, y2),
   width: Math.abs(x2 - x1),
@@ -11,9 +20,23 @@ export const rectWithPoints = ({ x: x1, y: y1 }: Coordinate, { x: x2, y: y2 }: C
  * Compute the x, y, width, and height of a box from two reference points.
  * @param  {Object} coords     x1, x2, y1, and y2
  * @return {Object} object
+ * @ensures corner: implies(x1 <= x2 && y1 <= y2, result.x === x1 && result.y === y1)
+ * @ensures size: Object.is(result.width, Math.abs(x2 - x1)) && Object.is(result.height, Math.abs(y2 - y1))
  */
-export const rectWithCoords = ({ x1, y1, x2, y2 }: RectangleCoordinate): RectanglePosition =>
-  rectWithPoints({ x: x1, y: y1 }, { x: x2, y: y2 });
+export const rectWithCoords = ({
+  x1,
+  y1,
+  x2,
+  y2,
+}: RectangleCoordinate): {
+  readonly x: float64;
+  readonly y: float64;
+  readonly width: float64;
+  readonly height: float64;
+} => {
+  const rect = rectWithPoints({ x: x1, y: y1 }, { x: x2, y: y2 });
+  return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+};
 
 /** Normalizes the angle so that 0 <= angle < 180.
  * @param {number} angle Angle in degrees.

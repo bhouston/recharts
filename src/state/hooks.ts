@@ -19,7 +19,12 @@ const noop = (): undefined => {};
 const addNestedSubNoop = () => noop;
 
 type EqualityFn<T> = (a: T, b: T) => boolean;
-const refEquality: EqualityFn<unknown> = (a, b) => a === b;
+/**
+ * @ensures same: result === (a === b)
+ */
+function refEquality(a: unknown, b: unknown): boolean {
+  return a === b;
+}
 
 /**
  * Returns a stable function that reads the current Redux state on demand (or `undefined` outside

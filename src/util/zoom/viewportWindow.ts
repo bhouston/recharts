@@ -34,12 +34,17 @@ function clampPixel(value: float64, start: float64, length: float64): float64 {
   return Math.min(Math.max(value, start), start + length);
 }
 
+/**
+ * @ensures empty: implies(length <= 0, Object.is(result.start, start) && Object.is(result.end, start))
+ * @ensures start: implies(!(length <= 0), Object.is(result.start, start + (flipped ? 1 - viewport.endRatio : viewport.startRatio) * length))
+ * @ensures end: implies(!(length <= 0), Object.is(result.end, start + (flipped ? 1 - viewport.startRatio : viewport.endRatio) * length))
+ */
 export function axisViewportToPixelWindow(
   viewport: AxisViewport,
-  start: number,
-  length: number,
+  start: float64,
+  length: float64,
   flipped: boolean,
-): { start: number; end: number } {
+): { readonly start: float64; readonly end: float64 } {
   if (length <= 0) {
     return { start, end: start };
   }
@@ -51,29 +56,35 @@ export function axisViewportToPixelWindow(
   };
 }
 
+/**
+ * @ensures empty: implies(length <= 0, result.startRatio === 0 && result.endRatio === 1)
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ */
 export function pixelWindowToAxisViewport(
-  pixelStart: number,
-  pixelEnd: number,
-  start: number,
-  length: number,
+  pixelStart: float64,
+  pixelEnd: float64,
+  start: float64,
+  length: float64,
   flipped: boolean,
-): AxisViewport {
+): { readonly startRatio: float64; readonly endRatio: float64 } {
   if (length <= 0) {
     return { startRatio: 0, endRatio: 1 };
   }
   const low = (Math.min(pixelStart, pixelEnd) - start) / length;
   const high = (Math.max(pixelStart, pixelEnd) - start) / length;
-  if (flipped) {
-    return clampViewport({ startRatio: 1 - high, endRatio: 1 - low });
-  }
-  return clampViewport({ startRatio: low, endRatio: high });
+  const viewport = clampViewport({ startRatio: flipped ? 1 - high : low, endRatio: flipped ? 1 - low : high });
+  return { startRatio: viewport.startRatio, endRatio: viewport.endRatio };
 }
 
+/**
+ * @ensures width: !(result.width < 1)
+ * @ensures height: !(result.height < 1)
+ */
 export function zoomStateToRect(
   zoom: ZoomState,
   area: ViewportWindowArea,
   flipped: ViewportWindowFlipped,
-): ViewportWindowRect {
+): { readonly x: float64; readonly y: float64; readonly width: float64; readonly height: float64 } {
   const xWindow = axisViewportToPixelWindow(zoom.x, area.x, area.width, flipped.x);
   const yWindow = axisViewportToPixelWindow(zoom.y, area.y, area.height, flipped.y);
   return {
@@ -110,10 +121,17 @@ export function panZoomStateByPixels(
   };
 }
 
-export function centerViewportAroundRatio(viewport: AxisViewport, centerRatio: number): AxisViewport {
+/**
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ */
+export function centerViewportAroundRatio(
+  viewport: AxisViewport,
+  centerRatio: float64,
+): { readonly startRatio: float64; readonly endRatio: float64 } {
   const width = getViewportWidth(viewport);
   const targetStart = clampRatio(centerRatio) - width / 2;
-  return panViewport(viewport, targetStart - viewport.startRatio);
+  const moved = panViewport(viewport, targetStart - viewport.startRatio);
+  return { startRatio: moved.startRatio, endRatio: moved.endRatio };
 }
 
 export function centerZoomStateAtPoint(

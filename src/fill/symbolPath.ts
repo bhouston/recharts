@@ -19,12 +19,16 @@ function round(value: float64): float64 {
  * d3 draws symbols around the point (0, 0). Patterns need them inside their tile.
  */
 class OffsetPathContext implements D3CanvasPath {
-  private path = '';
+  private path: string = '';
 
-  constructor(
-    private readonly dx: number,
-    private readonly dy: number,
-  ) {}
+  private readonly dx: float64;
+
+  private readonly dy: float64;
+
+  constructor(dx: float64, dy: float64) {
+    this.dx = dx;
+    this.dy = dy;
+  }
 
   moveTo(x: number, y: number): void {
     this.path += `M${round(x + this.dx)},${round(y + this.dy)}`;
@@ -34,6 +38,9 @@ class OffsetPathContext implements D3CanvasPath {
     this.path += `L${round(x + this.dx)},${round(y + this.dy)}`;
   }
 
+  /**
+   * @ensures closed: this.path === old(this.path) + 'Z'
+   */
   closePath(): void {
     this.path += 'Z';
   }
@@ -77,6 +84,9 @@ class OffsetPathContext implements D3CanvasPath {
     throw new Error('ellipse is not supported in pattern symbols');
   }
 
+  /**
+   * @ensures path: result === this.path
+   */
   toString(): string {
     return this.path;
   }

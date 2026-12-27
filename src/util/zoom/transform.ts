@@ -39,15 +39,23 @@ function getViewportCenter(viewport: AxisViewport): float64 {
   return (viewport.startRatio + viewport.endRatio) / 2;
 }
 
-export function resizeViewportAroundCenter(viewport: AxisViewport, targetWidth: number): AxisViewport {
+/**
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ */
+export function resizeViewportAroundCenter(
+  viewport: AxisViewport,
+  targetWidth: float64,
+): { readonly startRatio: float64; readonly endRatio: float64 } {
   const width = Math.max(Math.min(targetWidth, 1), 0);
   if (!Number.isFinite(width) || width <= 0) {
-    return clampViewport(viewport);
+    const valid = clampViewport(viewport);
+    return { startRatio: valid.startRatio, endRatio: valid.endRatio };
   }
   const center = getViewportCenter(viewport);
   const startRatio = center - width / 2;
   const endRatio = center + width / 2;
-  return clampViewport({ startRatio, endRatio });
+  const resized = clampViewport({ startRatio, endRatio });
+  return { startRatio: resized.startRatio, endRatio: resized.endRatio };
 }
 
 export function getUniformZoomState(zoom: ZoomStateLike): ZoomStateLike {

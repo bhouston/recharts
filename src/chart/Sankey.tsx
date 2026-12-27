@@ -19,6 +19,7 @@ import {
   SankeyLink,
   SankeyNode,
   TrapezoidViewBox,
+  RectanglePosition,
 } from '../util/types';
 import { ReportChartMargin, ReportChartSize, useChartHeight, useChartWidth } from '../context/chartLayoutContext';
 import { TooltipPortalContext } from '../context/tooltipPortalContext';
@@ -681,7 +682,11 @@ export const computeData = ({
   return { nodes: tree, links: newLinks };
 };
 
-const getNodeCoordinateOfTooltip = (item: NodeProps) => {
+/**
+ * @ensures x: Object.is(result.x, item.x + item.width / 2)
+ * @ensures y: Object.is(result.y, item.y + item.height / 2)
+ */
+const getNodeCoordinateOfTooltip = (item: RectanglePosition): { readonly x: float64; readonly y: float64 } => {
   return { x: +item.x + +item.width / 2, y: +item.y + +item.height / 2 };
 };
 

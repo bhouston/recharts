@@ -1,3 +1,4 @@
+import type { uint32 } from '@rattlescript/core';
 import * as React from 'react';
 import { CSSProperties, SVGProps, useCallback, useMemo, useState } from 'react';
 import { scaleLinear } from 'victory-vendor/d3-scale';
@@ -293,11 +294,16 @@ export const payloadSearcher: TooltipPayloadSearcher = (data: unknown, activeInd
   return get(data, activeIndex);
 };
 
+/**
+ * @ensures path: implies(typeof activeTooltipIndexSoFar === 'string', result === activeTooltipIndexSoFar + 'children[' + String(indexInChildrenArr) + ']')
+ * @ensures root: implies(activeTooltipIndexSoFar === undefined, result === 'children[' + String(indexInChildrenArr) + ']')
+ */
 const addToSunburstNodeIndex = (
-  indexInChildrenArr: number,
+  indexInChildrenArr: uint32,
   activeTooltipIndexSoFar: TooltipIndex | undefined = '',
 ): TooltipIndex => {
-  return `${activeTooltipIndexSoFar}children[${indexInChildrenArr}]`;
+  // a template writes null as 'null'
+  return `${activeTooltipIndexSoFar === null ? 'null' : activeTooltipIndexSoFar}children[${indexInChildrenArr}]`;
 };
 
 const preloadedState: Partial<RechartsRootState> = {

@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { ZoomDimension, ZoomState } from '../../state/zoomSlice';
 import { AxisId, defaultAxisId } from '../../state/cartesianAxisSlice';
 import { AxisViewport, clampViewport, FULL_VIEWPORT } from './viewport';
@@ -212,8 +213,13 @@ export function resolveZoomOptions(zoom: ZoomProp | undefined): ResolvedZoomOpti
 
 /**
  * Whether a given dimension is enabled for zoom/pan under these options.
+ * @ensures both: implies(options.axis === 'xy', result)
+ * @ensures one: implies(options.axis !== 'xy', result === (options.axis === dimension))
  */
-export function zoomEnabledForDimension(options: ResolvedZoomOptions, dimension: ZoomDimension): boolean {
+export function zoomEnabledForDimension(
+  options: { readonly axis: 'x' | 'y' | 'xy' },
+  dimension: ZoomDimension,
+): boolean {
   return options.axis === 'xy' || options.axis === dimension;
 }
 
@@ -221,11 +227,19 @@ export function zoomEnabledForDimension(options: ResolvedZoomOptions, dimension:
  * Mapping between the public `[0, 1]` window form and the internal AxisViewport / ZoomState.
  * ---------------------------------------------------------------------------------------------- */
 
-export function windowToViewport(window: AxisWindow): AxisViewport {
-  return clampViewport({ startRatio: window.start, endRatio: window.end });
+/**
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ * @ensures full: implies(window.start === 0 && window.end === 1, result.startRatio === 0 && result.endRatio === 1)
+ */
+export function windowToViewport(window: AxisWindow): { readonly startRatio: float64; readonly endRatio: float64 } {
+  const viewport = clampViewport({ startRatio: window.start, endRatio: window.end });
+  return { startRatio: viewport.startRatio, endRatio: viewport.endRatio };
 }
 
-export function viewportToWindow(viewport: AxisViewport): AxisWindow {
+/**
+ * @ensures same: Object.is(result.start, viewport.startRatio) && Object.is(result.end, viewport.endRatio)
+ */
+export function viewportToWindow(viewport: AxisViewport): { readonly start: float64; readonly end: float64 } {
   return { start: viewport.startRatio, end: viewport.endRatio };
 }
 

@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { AxisViewport, clampViewport, getViewportWidth, panViewport, zoomViewportAround } from './viewport';
 
 /**
@@ -11,9 +12,9 @@ import { AxisViewport, clampViewport, getViewportWidth, panViewport, zoomViewpor
 
 export type ZoomLimits = {
   /** Furthest zoom-out (1 = full data). */
-  minZoom: number;
+  minZoom: float64;
   /** Deepest zoom-in. */
-  maxZoom: number;
+  maxZoom: float64;
 };
 
 /**
@@ -38,9 +39,15 @@ export function zoomDimension(
 /**
  * Pans one axis by `deltaPlotFraction`, a fraction of the *visible* window
  * (e.g. dragging by half the plot width is `0.5`). Positive moves towards the end of the axis.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ * @ensures full: implies(!Number.isNaN(deltaPlotFraction) && current.startRatio === 0 && current.endRatio === 1, result.startRatio === 0 && result.endRatio === 1)
  */
-export function panDimension(current: AxisViewport, deltaPlotFraction: number): AxisViewport {
-  return panViewport(current, deltaPlotFraction * getViewportWidth(current));
+export function panDimension(
+  current: AxisViewport,
+  deltaPlotFraction: float64,
+): { readonly startRatio: float64; readonly endRatio: float64 } {
+  const moved = panViewport(current, deltaPlotFraction * getViewportWidth(current));
+  return { startRatio: moved.startRatio, endRatio: moved.endRatio };
 }
 
 /**
@@ -97,13 +104,14 @@ export function resetDimensionWithLimits(limits: ZoomLimits): AxisViewport {
 /**
  * Zooms one axis into the sub-window between two fractions of the current visible window
  * (drag-to-zoom selection). Order-independent; respects `maxZoom`.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
  */
 export function selectDimension(
   current: AxisViewport,
-  fromPlotFraction: number,
-  toPlotFraction: number,
+  fromPlotFraction: float64,
+  toPlotFraction: float64,
   limits: ZoomLimits,
-): AxisViewport {
+): { readonly startRatio: float64; readonly endRatio: float64 } {
   const width = getViewportWidth(current);
   const lo = Math.min(fromPlotFraction, toPlotFraction);
   const hi = Math.max(fromPlotFraction, toPlotFraction);
@@ -117,5 +125,6 @@ export function selectDimension(
     end = mid + minWidth / 2;
   }
 
-  return clampViewport({ startRatio: start, endRatio: end });
+  const selected = clampViewport({ startRatio: start, endRatio: end });
+  return { startRatio: selected.startRatio, endRatio: selected.endRatio };
 }

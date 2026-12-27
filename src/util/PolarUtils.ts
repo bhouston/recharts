@@ -64,7 +64,14 @@ const getAngleOfPoint = ({ x, y }: Coordinate, { cx, cy }: PolarViewBoxRequired)
   return { radius, angle: radianToDegree(angleInRadian), angleInRadian };
 };
 
-const formatAngleOfSector = ({ startAngle, endAngle }: PolarViewBoxRequired) => {
+/**
+ * @ensures start: Object.is(result.startAngle, startAngle - Math.min(Math.floor(startAngle / 360), Math.floor(endAngle / 360)) * 360)
+ * @ensures end: Object.is(result.endAngle, endAngle - Math.min(Math.floor(startAngle / 360), Math.floor(endAngle / 360)) * 360)
+ */
+const formatAngleOfSector = ({
+  startAngle,
+  endAngle,
+}: PolarViewBoxRequired): { readonly startAngle: float64; readonly endAngle: float64 } => {
   const startCnt = Math.floor(startAngle / 360);
   const endCnt = Math.floor(endAngle / 360);
   const min = Math.min(startCnt, endCnt);

@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 import { getAngledRectangleWidth } from './CartesianUtils';
 import { getEveryNth } from './getEveryNth';
 import { Size, CartesianTickItem, CartesianViewBoxRequired } from './types';
@@ -8,7 +9,15 @@ export function getAngledTickWidth(contentSize: Size, unitSize: Size, angle: num
   return getAngledRectangleWidth(size, angle);
 }
 
-export function getTickBoundaries(viewBox: CartesianViewBoxRequired, sign: number, sizeKey: string) {
+/**
+ * @ensures forward: implies(sign === 1, Object.is(result.start, sizeKey === 'width' ? viewBox.x : viewBox.y) && Object.is(result.end, sizeKey === 'width' ? viewBox.x + viewBox.width : viewBox.y + viewBox.height))
+ * @ensures backward: implies(sign !== 1, Object.is(result.end, sizeKey === 'width' ? viewBox.x : viewBox.y) && Object.is(result.start, sizeKey === 'width' ? viewBox.x + viewBox.width : viewBox.y + viewBox.height))
+ */
+export function getTickBoundaries(
+  viewBox: CartesianViewBoxRequired,
+  sign: float64,
+  sizeKey: string,
+): { readonly start: float64; readonly end: float64 } {
   const isWidth = sizeKey === 'width';
   const { x, y, width, height } = viewBox;
   if (sign === 1) {
