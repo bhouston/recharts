@@ -40,7 +40,11 @@ export const rectWithCoords = ({
 
 /** Normalizes the angle so that 0 <= angle < 180.
  * @param {number} angle Angle in degrees.
- * @return {number} the normalized angle with a value of at least 0 and never greater or equal to 180. */
+ * @return {number} the normalized angle with a value of at least 0 and never greater or equal to 180.
+ * @requires Number.isSafeInteger(angle) && angle >= -360 && angle <= 360
+ * @ensures range: 0 <= result && result < 180
+ * @ensures congruent: (angle - result) % 180 === 0
+ */
 export function normalizeAngle(angle: number) {
   return ((angle % 180) + 180) % 180;
 }
