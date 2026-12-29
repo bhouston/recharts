@@ -1,5 +1,6 @@
 export const ACCURACY = 1e-4;
 
+/** @ensures result.length === 4 && result[0] === 0 && Object.is(result[1], 3 * c1) */
 const cubicBezierFactor = (c1: number, c2: number) => [0, 3 * c1, 3 * c2 - 6 * c1, 3 * c1 - 3 * c2 + 1];
 
 const evaluatePolynomial = (params: ReadonlyArray<number>, animationElapsedTime: number) =>
