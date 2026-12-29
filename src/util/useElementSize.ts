@@ -13,6 +13,7 @@ import { Size } from './types';
  */
 export type MeasuredBox = 'content-box' | 'border-box';
 
+/** @ensures !Number.isNaN(result) */
 function parsePixels(value: string): number {
   const parsed = parseFloat(value);
   return Number.isNaN(parsed) ? 0 : parsed;

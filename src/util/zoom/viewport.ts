@@ -46,6 +46,7 @@ export const MIN_VIEWPORT_WIDTH = 1e-4;
  * Whether a pixel range runs from a high to a low coordinate - i.e. the axis' domain minimum sits at
  * the far (bottom / right) edge. True for a value y axis (values grow upward), false for a normal x
  * axis or a vertical-layout category y. Used to orient zoom/pan gestures and scrollbars per layout.
+ * @ensures result === (range !== undefined && range[0] > range[1])
  */
 export function isRangeFlipped(range: readonly [number, number] | undefined): boolean {
   if (range == null) {
@@ -205,6 +206,7 @@ export function zoomViewportAround(viewport: AxisViewport, factor: number, focus
  * @param range    the un-zoomed axis range `[a, b]` (a maps to the domain start, b to the domain end)
  * @param viewport the visible window
  * @returns the stretched range to feed the scale
+ * @ensures full: implies(viewport.startRatio === 0 && viewport.endRatio === 1, Object.is(result[0], range[0]) && Object.is(result[1], range[1]))
  */
 export function applyViewportToRange(range: readonly [number, number], viewport: AxisViewport): [number, number] {
   const width = getViewportWidth(viewport);

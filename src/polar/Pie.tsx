@@ -753,6 +753,7 @@ const SetPieTooltipEntrySettings = React.memo(
   },
 );
 
+/** @ensures result === (x > cx ? 'start' : x < cx ? 'end' : 'middle') */
 const getTextAnchor = (x: number, cx: number) => {
   if (x > cx) {
     return 'start';
