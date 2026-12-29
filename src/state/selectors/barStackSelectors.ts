@@ -103,6 +103,11 @@ export const selectStackRects: (
 /** Complete non-negative number with an optional px suffix. Other units are rejected. */
 const PIXEL_STROKE_WIDTH = /^\+?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?(?:px)?$/i;
 
+/**
+ * @ensures Number.isFinite(result)
+ * @ensures implies(typeof strokeWidth === 'number' && strokeWidth < 0, result === 0)
+ * @ensures implies(typeof strokeWidth === 'number' && Number.isFinite(strokeWidth) && strokeWidth >= 0, Object.is(result, strokeWidth))
+ */
 const parseStrokeWidth = (strokeWidth: number | string | undefined): number => {
   if (typeof strokeWidth === 'string') {
     const trimmed = strokeWidth.trim();

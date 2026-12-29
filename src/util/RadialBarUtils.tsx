@@ -6,6 +6,7 @@ import { Shape } from './ActiveShapeUtils';
 
 export const defaultRadialBarShape = Sector;
 
+/** @ensures typeof cornerRadius === 'string' || Object.is(result, cornerRadius) */
 export function parseCornerRadius(cornerRadius: string | number | undefined): number | undefined {
   if (typeof cornerRadius === 'string') {
     return parseInt(cornerRadius, 10);

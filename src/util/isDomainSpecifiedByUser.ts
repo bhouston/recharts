@@ -13,6 +13,10 @@ export function isWellFormedNumberDomain(v: unknown): v is NumberDomain {
   return false;
 }
 
+/**
+ * @ensures Object.is(result[0], allowDataOverflow ? providedDomain[0] : Math.min(providedDomain[0], boundaryDomain[0]))
+ * @ensures Object.is(result[1], allowDataOverflow ? providedDomain[1] : Math.max(providedDomain[1], boundaryDomain[1]))
+ */
 export function extendDomain(
   providedDomain: NumberDomain,
   boundaryDomain: NumberDomain,
