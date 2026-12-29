@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 /**
  * @ensures number: implies(typeof n === 'number', result === Number.isFinite(n))
  * @ensures other: implies(typeof n !== 'number', !result)

@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { getAngledRectangleWidth } from './CartesianUtils';
 import { getEveryNth } from './getEveryNth';
 import { Size, CartesianTickItem, CartesianViewBoxRequired } from './types';

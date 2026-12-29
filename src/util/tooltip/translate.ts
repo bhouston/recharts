@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { CSSProperties } from 'react';
 import { clsx } from '../clsx';
 import { isNumber } from '../DataUtils';

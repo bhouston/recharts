@@ -1,4 +1,4 @@
-import type { uint32 } from '@rattlescript/core';
+import type { uint32 } from '@verifyscript/core';
 import * as React from 'react';
 import { CSSProperties, SVGProps, useCallback, useMemo, useState } from 'react';
 import { scaleLinear } from 'victory-vendor/d3-scale';

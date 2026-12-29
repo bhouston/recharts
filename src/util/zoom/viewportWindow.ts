@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { ZoomState } from '../../state/zoomSlice';
 import { AxisViewport, clampRatio, clampViewport, getViewportWidth, panViewport } from './viewport';
 import { ZoomLimits } from './zoomActions';

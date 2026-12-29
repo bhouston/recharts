@@ -1,5 +1,5 @@
 /* eslint-disable max-classes-per-file */
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { interpolate } from '../util/DataUtils';
 import { EasingFunction, NamedBezier } from './easing';
 

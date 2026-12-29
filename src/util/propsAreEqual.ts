@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { shallowEqual } from 'react-redux';
 import { TickItem } from './types';
 import { RechartsScale } from './scale/RechartsScale';

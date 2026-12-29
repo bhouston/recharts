@@ -1,4 +1,4 @@
-import type { float64, int } from '@rattlescript/core';
+import type { float64, int } from '@verifyscript/core';
 import { InverseScaleFunction } from '../../hooks';
 import { CustomScaleDefinition } from './CustomScaleDefinition';
 

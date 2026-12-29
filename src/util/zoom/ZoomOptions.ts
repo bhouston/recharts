@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { ZoomDimension, ZoomState } from '../../state/zoomSlice';
 import { AxisId, defaultAxisId } from '../../state/cartesianAxisSlice';
 import { AxisViewport, clampViewport, FULL_VIEWPORT } from './viewport';

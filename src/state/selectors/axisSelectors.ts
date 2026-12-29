@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { createSelector } from 'reselect';
 import range from 'es-toolkit/compat/range';
 import { selectChartLayout } from '../../context/chartLayoutContext';

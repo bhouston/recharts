@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import sortBy from 'es-toolkit/compat/sortBy';
 import get from 'es-toolkit/compat/get';
 

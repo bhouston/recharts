@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { createSelector } from 'reselect';
 import { ReactElement } from 'react';
 import { Series } from 'victory-vendor/d3-shape';

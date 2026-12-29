@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import { CSSProperties, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';

@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { AxisViewport, clampViewport, getViewportWidth, panViewport, zoomViewportAround } from './viewport';
 
 /**

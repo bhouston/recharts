@@ -1,4 +1,4 @@
-import type { int } from '@rattlescript/core';
+import type { int } from '@verifyscript/core';
 import * as React from 'react';
 import { ComponentType, ReactNode, useMemo } from 'react';
 import { useUniqueId } from '../util/useUniqueId';

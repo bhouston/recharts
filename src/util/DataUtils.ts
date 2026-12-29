@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import get from 'es-toolkit/compat/get';
 import { NonEmptyArray, Percent } from './types';
 import { round } from './round';

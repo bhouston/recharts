@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import { createContext, PropsWithoutRef, ReactNode, SVGProps, useContext } from 'react';
 import {

@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import { ReactElement, useEffect } from 'react';
 import { clsx } from '../util/clsx';

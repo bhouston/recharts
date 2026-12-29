@@ -1,4 +1,4 @@
-import type { float64, uint32 } from '@rattlescript/core';
+import type { float64, uint32 } from '@verifyscript/core';
 import * as React from 'react';
 import { PureComponent, ReactNode, useCallback, useMemo, useState } from 'react';
 import omit from 'es-toolkit/compat/omit';

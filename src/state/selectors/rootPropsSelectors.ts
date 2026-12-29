@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { RechartsRootState } from '../store';
 import { StackOffsetType } from '../../util/types';
 import { SyncMethod } from '../../synchronisation/types';

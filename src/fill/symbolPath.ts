@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import type { CanvasPath_D3Shape as D3CanvasPath, SymbolType as D3SymbolType } from 'victory-vendor/d3-shape';
 
 const TAU = 2 * Math.PI;

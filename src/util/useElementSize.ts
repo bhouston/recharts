@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import throttle from 'es-toolkit/compat/throttle';
 import { Size } from './types';
