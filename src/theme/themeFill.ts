@@ -18,6 +18,7 @@ export type ColorGraphicalItemStyle = Omit<GraphicalItemStyle, 'fill' | 'active'
 /**
  * Returns the fill object of a theme `fill`, or undefined if the `fill` is a color.
  * @param fill the `fill` of a theme style
+ * @ensures color: implies(typeof fill === 'string' || fill === undefined, result === undefined)
  */
 export function getThemeFillObject(fill: string | RechartsFill | undefined): RechartsFill | undefined {
   return typeof fill === 'object' && fill != null ? fill : undefined;

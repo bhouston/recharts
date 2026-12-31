@@ -172,6 +172,8 @@ export function panViewport(
  *
  * The result is clamped so the width never drops below {@link MIN_VIEWPORT_WIDTH} nor grows
  * past the full axis, and so the window stays inside `[0, 1]`.
+ * @ensures invalid: implies(!(factor > 0 && Number.isFinite(factor)), Object.is(result.startRatio, viewport.startRatio) && Object.is(result.endRatio, viewport.endRatio))
+ * @ensures inside: implies(!Object.is(result.startRatio, viewport.startRatio) || !Object.is(result.endRatio, viewport.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function zoomViewportAround(viewport: AxisViewport, factor: number, focusRatio: number): AxisViewport {
   if (!Number.isFinite(factor) || factor <= 0) {

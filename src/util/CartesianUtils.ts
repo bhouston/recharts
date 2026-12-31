@@ -40,7 +40,9 @@ export const rectWithCoords = ({
 
 /** Normalizes the angle so that 0 <= angle < 180.
  * @param {number} angle Angle in degrees.
- * @return {number} the normalized angle with a value of at least 0 and never greater or equal to 180. */
+ * @return {number} the normalized angle with a value of at least 0 and never greater or equal to 180.
+ * @ensures range: implies(Number.isFinite(angle), 0 <= result && result < 180)
+ */
 export function normalizeAngle(angle: number) {
   return ((angle % 180) + 180) % 180;
 }
@@ -49,6 +51,8 @@ export function normalizeAngle(angle: number) {
  * @param {Object} size Width and height of the text in a horizontal position.
  * @param {number} angle Angle in degrees in which the text is displayed.
  * @return {number} The width of the largest horizontal line that fits inside a rectangle that is displayed at an angle.
+ * @requires Number.isFinite(width) && Number.isFinite(height) && width > 0 && height >= 0 && Number.isFinite(angle)
+ * @ensures positive: result >= 0 || Number.isNaN(result)
  */
 export const getAngledRectangleWidth = ({ width, height }: Size, angle: number | undefined = 0) => {
   // Ensure angle is >= 0 && < 180

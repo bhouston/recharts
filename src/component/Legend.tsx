@@ -68,6 +68,10 @@ type PositionInput = {
   verticalAlign?: Props['verticalAlign'];
 };
 
+/**
+ * @ensures side: (result === 'vertical') === (position === 'left' || position === 'right' || position === 'insideLeft' || position === 'insideRight')
+ * @ensures other: result === 'vertical' || result === 'horizontal'
+ */
 function getLayoutForPosition(position: CartesianPosition | undefined): CartesianLayout {
   if (position === 'left' || position === 'right' || position === 'insideLeft' || position === 'insideRight') {
     return 'vertical';
@@ -84,6 +88,11 @@ function selectPositionViewBox(state: RechartsRootState, position: CartesianPosi
   return isOutsidePosition(position) ? selectLegendArea(state) : selectChartViewBox(state);
 }
 
+/**
+ * @ensures oneSide: result.top === undefined || result.left === undefined
+ * @ensures vertical: (result.top !== undefined) === (position === 'top' || position === 'bottom')
+ * @ensures horizontal: (result.left !== undefined) === (position === 'left' || position === 'right')
+ */
 function getOutsidePositionOffset(
   position: CartesianPosition | undefined,
   offset: number,

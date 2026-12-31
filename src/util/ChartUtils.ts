@@ -763,6 +763,10 @@ export function getTooltipEntry({
   };
 }
 
+/**
+ * @ensures fallback: implies((nameFromItem === null || nameFromItem === undefined) && typeof dataKey === 'string', result === dataKey)
+ * @ensures name: implies(typeof nameFromItem === 'string', result === nameFromItem)
+ */
 export function getTooltipNameProp(
   nameFromItem: string | number | undefined | unknown,
   dataKey: DataKey<any> | undefined,

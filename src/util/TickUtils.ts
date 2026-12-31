@@ -3,6 +3,10 @@ import { getAngledRectangleWidth } from './CartesianUtils';
 import { getEveryNth } from './getEveryNth';
 import { Size, CartesianTickItem, CartesianViewBoxRequired } from './types';
 
+/**
+ * @requires contentSize.width >= 1 && contentSize.width <= 1000000 && contentSize.height >= 0 && contentSize.height <= 1000000 && unitSize.width >= 0 && unitSize.width <= 1000000 && unitSize.height >= 0 && unitSize.height <= 1000000 && angle !== undefined && Number.isFinite(angle)
+ * @ensures positive: result >= 0 || Number.isNaN(result)
+ */
 export function getAngledTickWidth(contentSize: Size, unitSize: Size, angle: number | undefined) {
   const size = { width: contentSize.width + unitSize.width, height: contentSize.height + unitSize.height };
 
@@ -32,6 +36,12 @@ export function getTickBoundaries(
   };
 }
 
+/**
+ * @pure getSize
+ * @ensures hiddenOutside: implies(sign * tickPosition < sign * start || sign * tickPosition > sign * end, !result)
+ * @ensures startFits: implies(result, sign * (tickPosition - (sign * getSize()) / 2 - start) >= 0)
+ * @ensures endFits: implies(result, sign * (tickPosition + (sign * getSize()) / 2 - end) <= 0)
+ */
 export function isVisible(
   sign: number,
   tickPosition: number,

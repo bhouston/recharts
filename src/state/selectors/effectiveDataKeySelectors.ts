@@ -66,6 +66,7 @@ export function isValueAxis(layout: LayoutType | undefined, axisType: AllAxisTyp
  * @param layout chart layout
  * @param axisType kind of the axis
  * @returns dataKey to use when reading the item value on this axis
+ * @ensures none: implies(itemDataKey === undefined && axisDataKey === undefined, result === undefined)
  */
 export function getDataKeyOnAxis(
   itemDataKey: DataKey<any> | undefined,

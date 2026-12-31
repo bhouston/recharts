@@ -1066,6 +1066,10 @@ function PieSectors(props: PieSectorsProps) {
 
 // getValueByDataKey returns null as-is (the default applies only to undefined), so treat it like 0.
 // See: https://github.com/recharts/recharts/issues/7965
+/**
+ * @ensures number: implies(typeof value === 'number', result === (value !== 0 && !Number.isNaN(value)))
+ * @ensures other: implies(typeof value === 'string' || value === null || value === undefined, !result)
+ */
 function isNonZeroNumber(value: unknown): value is number {
   return isNumber(value) && value !== 0;
 }

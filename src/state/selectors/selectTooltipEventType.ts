@@ -8,6 +8,9 @@ import { SharedTooltipSettings } from '../tooltipSlice';
  */
 export const selectDefaultTooltipEventType = (state: RechartsRootState): TooltipEventType =>
   state.options.defaultTooltipEventType;
+/**
+ * @ensures missing: (result === undefined) === (state.options.validateTooltipEventTypes === undefined)
+ */
 export const selectValidateTooltipEventTypes = (
   state: RechartsRootState,
 ): ReadonlyArray<TooltipEventType> | undefined => state.options.validateTooltipEventTypes;
@@ -32,6 +35,9 @@ export function combineTooltipEventType(
   return validateTooltipEventTypes.includes(eventType) ? eventType : defaultTooltipEventType;
 }
 
+/**
+ * @ensures unset: implies(shared === undefined || state.options.validateTooltipEventTypes === undefined, result === state.options.defaultTooltipEventType)
+ */
 export function selectTooltipEventType(state: RechartsRootState, shared: SharedTooltipSettings): TooltipEventType {
   const defaultTooltipEventType = selectDefaultTooltipEventType(state);
   const validateTooltipEventTypes = selectValidateTooltipEventTypes(state);

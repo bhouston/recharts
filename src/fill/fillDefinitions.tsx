@@ -132,6 +132,8 @@ export function linearGradient(gradient: RechartsLinearGradient): ComponentType<
  * Splits the `fill` prop of a graphical item into the base color, and the fill object if there is one.
  * A fill object without `color` gives no color of its own, so the item keeps the theme colors.
  * @param fill the `fill` prop
+ * @ensures color: implies(typeof fill === 'string', result.color === fill && result.fillObject === undefined)
+ * @ensures none: implies(fill === undefined, result.color === undefined && result.fillObject === undefined)
  */
 export function splitFill(fill: string | RechartsFill | undefined): {
   color: string | undefined;

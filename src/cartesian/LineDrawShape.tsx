@@ -38,6 +38,9 @@ function generateSimpleStrokeDasharray(totalLength: number, length: number): str
  *
  * @param lines Array of dash/gap lengths to repeat
  * @returns An even-length dash pattern
+ * @ensures even: result.length % 2 === 0
+ * @ensures kept: implies(lines.length % 2 === 0, result.length === lines.length)
+ * @ensures repeated: implies(lines.length % 2 !== 0, result.length === lines.length * 2)
  */
 function normalizeDashPattern(lines: number[]): number[] {
   return lines.length % 2 !== 0 ? [...lines, ...lines] : lines;

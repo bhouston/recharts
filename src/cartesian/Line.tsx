@@ -411,6 +411,7 @@ function getTotalLength(mainCurve: SVGPathElement | null): number {
 /**
  * Compute the average x-shift between matched pairs (prev → next).
  * This tells us the overall direction and magnitude of the data movement.
+ * @ensures empty: implies(items.length === 0, result === 0)
  */
 function averageShift(items: ReadonlyArray<AnimationItem<LinePointItem>>): number {
   let total = 0;

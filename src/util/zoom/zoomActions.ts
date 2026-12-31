@@ -20,6 +20,7 @@ export type ZoomLimits = {
 /**
  * Zooms one axis by `factor` (>1 in, <1 out) keeping the point at `plotFocus` visually fixed.
  * The factor is clamped so the resulting width stays within the `[1/maxZoom, 1/minZoom]` bounds.
+ * @ensures inside: implies(!Object.is(result.startRatio, current.startRatio) || !Object.is(result.endRatio, current.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function zoomDimension(
   current: AxisViewport,
@@ -55,6 +56,7 @@ export function panDimension(
  * only as needed to stay inside `[0, 1]`). Use it on viewports that arrive from outside the
  * gesture maths - initial / controlled values, direct window edits - so they obey the same
  * `minZoom`/`maxZoom` as every gesture.
+ * @ensures inside: implies(!Object.is(result.startRatio, current.startRatio) || !Object.is(result.endRatio, current.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function clampDimensionToLimits(current: AxisViewport, limits: ZoomLimits): AxisViewport {
   const width = getViewportWidth(current);
@@ -72,6 +74,7 @@ export function clampDimensionToLimits(current: AxisViewport, limits: ZoomLimits
  * Same clamp, but anchored: whichever edge moved least compared to `previous` stays fixed and only
  * the other edge gives. This is what window editors (brush travellers, minimap resize handles)
  * want - the handle being dragged hits the limit while the opposite edge does not jump around.
+ * @ensures inside: implies(!Object.is(result.startRatio, next.startRatio) || !Object.is(result.endRatio, next.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function clampDimensionToLimitsAnchored(
   next: AxisViewport,
@@ -96,6 +99,7 @@ export function clampDimensionToLimitsAnchored(
 /**
  * The most zoomed-out viewport the limits allow: the full axis, or a centered `1/minZoom` window
  * when `minZoom > 1`. This is what "reset" and an un-zoomed mount must land on.
+ * @ensures inside: !(result.startRatio < 0) && !(result.endRatio > 1)
  */
 export function resetDimensionWithLimits(limits: ZoomLimits): AxisViewport {
   return clampDimensionToLimits({ startRatio: 0, endRatio: 1 }, limits);

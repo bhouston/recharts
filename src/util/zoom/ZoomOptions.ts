@@ -187,6 +187,9 @@ const ZOOM_DEFAULTS: Required<ZoomGestureOptions> = {
   wheelPanStep: 0.0015,
 };
 
+/**
+ * @ensures result === (value === 'x' || value === 'y' || value === 'xy')
+ */
 function isZoomAxis(value: unknown): value is ZoomAxis {
   return value === 'x' || value === 'y' || value === 'xy';
 }

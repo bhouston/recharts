@@ -24,6 +24,10 @@ const CONVERSION_RATES: Record<SupportedUnits, number> = {
 
 const FIXED_CSS_LENGTH_UNITS: ReadonlyArray<SupportedUnits> = ['cm', 'mm', 'pt', 'pc', 'in', 'Q', 'px'];
 
+/**
+ * @ensures length: implies(unit === 'px' || unit === 'cm' || unit === 'mm' || unit === 'in', result)
+ * @ensures other: implies(unit === '' || unit === 'em', !result)
+ */
 function isSupportedUnit(unit: string): unit is SupportedUnits {
   return FIXED_CSS_LENGTH_UNITS.includes(unit as SupportedUnits);
 }

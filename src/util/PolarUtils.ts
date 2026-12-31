@@ -7,6 +7,7 @@ export const RADIAN = Math.PI / 180;
  * @ensures zero: implies(angle === 0, result === 0)
  * @ensures half: implies(angle === 180, result === Math.PI)
  * @ensures sign: implies(angle >= 0, result >= 0)
+ * @ensures finite: implies(Math.abs(angle) <= 1000000, Number.isFinite(result))
  */
 export const degreeToRadian = (angle: float64) => (angle * Math.PI) / 180;
 
@@ -17,11 +18,18 @@ export const degreeToRadian = (angle: float64) => (angle * Math.PI) / 180;
  */
 export const radianToDegree = (angleInRadian: float64) => (angleInRadian * 180) / Math.PI;
 
+/**
+ * @requires Number.isFinite(angle)
+ * @ensures center: implies(radius === 0 && cx > 0 && cy > 0, result.x === cx && result.y === cy)
+ */
 export const polarToCartesian = (cx: number, cy: number, radius: number, angle: number): Coordinate => ({
   x: cx + Math.cos(-RADIAN * angle) * radius,
   y: cy + Math.sin(-RADIAN * angle) * radius,
 });
 
+/**
+ * @ensures positive: result >= 0 || Number.isNaN(result)
+ */
 export const getMaxRadius = (
   width: number,
   height: number,
@@ -40,6 +48,9 @@ export const getMaxRadius = (
     Math.abs(height - (offset.top || 0) - (offset.bottom || 0)),
   ) / 2;
 
+/**
+ * @ensures positive: result >= 0 || Number.isNaN(result)
+ */
 const distanceBetweenPoints = (point: Coordinate, anotherPoint: Coordinate) => {
   const { x: x1, y: y1 } = point;
   const { x: x2, y: y2 } = anotherPoint;

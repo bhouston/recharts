@@ -118,6 +118,9 @@ const pickSeriesStroke = (
   seriesStroke: string | undefined,
 ): string | undefined => seriesStroke;
 
+/**
+ * @ensures missing: (result === undefined) === (unthemedColors === undefined)
+ */
 const pickUnthemedColors = (
   _state: RechartsRootState,
   _x: AxisId,

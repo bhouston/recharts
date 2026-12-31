@@ -12,6 +12,9 @@ import { TextAnchor, TextVerticalAnchor } from '../component/Text';
  * @param horizontalPosition as returned from {@link getCartesianPosition}
  * @param verticalPosition as returned from {@link getCartesianPosition}
  * @return CSS transform string
+ * @ensures start: implies(horizontalPosition === 'start' && verticalPosition === 'start', result === '')
+ * @ensures middle: implies(horizontalPosition === 'middle' && verticalPosition === 'middle', result === 'translate(-50%, -50%)')
+ * @ensures end: implies(horizontalPosition === 'end' && verticalPosition === 'end', result === 'translate(-100%, -100%)')
  */
 export function cartesianPositionToCSSTranslate(
   horizontalPosition: TextAnchor,

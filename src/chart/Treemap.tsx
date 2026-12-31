@@ -1043,6 +1043,9 @@ function readStringField(entry: object, key: string): string | undefined {
 
 /**
  * Top-level tile index this node belongs to. Nested nodes inherit that branch, the same way `renderNode` does.
+ * @ensures root: implies(depth < 1, result === undefined)
+ * @ensures top: implies(depth === 1 && (tooltipIndex == null || tooltipIndex === ''), Object.is(result, index))
+ * @ensures unknown: implies(depth > 1 && (tooltipIndex == null || tooltipIndex === ''), result === undefined)
  */
 function getBranchIndex(tooltipIndex: TooltipIndex, depth: number, index: number): number | undefined {
   if (depth < 1) {
