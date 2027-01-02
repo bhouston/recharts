@@ -21,13 +21,13 @@ export function getTooltipCSSClassName({
 }): string {
   return clsx(CSS_CLASS_PREFIX, {
     [`${CSS_CLASS_PREFIX}-right`]:
-      isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX >= coordinate.x,
+      isNumber(translateX) && coordinate && isNumber(coordinate.x) && (translateX as number) >= (coordinate.x as number),
     [`${CSS_CLASS_PREFIX}-left`]:
-      isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX < coordinate.x,
+      isNumber(translateX) && coordinate && isNumber(coordinate.x) && (translateX as number) < (coordinate.x as number),
     [`${CSS_CLASS_PREFIX}-bottom`]:
-      isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY >= coordinate.y,
+      isNumber(translateY) && coordinate && isNumber(coordinate.y) && (translateY as number) >= (coordinate.y as number),
     [`${CSS_CLASS_PREFIX}-top`]:
-      isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY < coordinate.y,
+      isNumber(translateY) && coordinate && isNumber(coordinate.y) && (translateY as number) < (coordinate.y as number),
   });
 }
 
@@ -81,7 +81,7 @@ export function getTooltipTranslateXY({
   viewBoxDimension: number | undefined;
 }): number {
   if (position && isNumber(position[key])) {
-    return position[key];
+    return position[key] as number;
   }
 
   const negative = coordinate[key] - tooltipDimension - (offset > 0 ? offset : 0);

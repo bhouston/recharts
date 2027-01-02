@@ -63,7 +63,7 @@ export function getValueByDataKey<DataPointType, DataValueType>(
   }
 
   if (isNumOrStr(dataKey)) {
-    return get(obj, dataKey, defaultValue);
+    return get(obj, dataKey as string | number, defaultValue);
   }
 
   if (typeof dataKey === 'function') {
@@ -262,7 +262,7 @@ export const getTicksOfAxis = (
         return {
           // If the scaleContent is not a number, the coordinate will be NaN.
           // That could be the case for example with a PointScale and a string as domain.
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           offset,
           index,
@@ -283,7 +283,7 @@ export const getTicksOfAxis = (
           return null;
         }
         return {
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           index,
           offset,
@@ -300,7 +300,7 @@ export const getTicksOfAxis = (
         if (!isWellBehavedNumber(scaled)) {
           return null;
         }
-        return { coordinate: scaled + offset, value: entry, index, offset };
+        return { coordinate: (scaled as number) + offset, value: entry, index, offset };
       })
       .filter(isNotNil);
   }
@@ -314,7 +314,7 @@ export const getTicksOfAxis = (
         return null;
       }
       return {
-        coordinate: scaled + offset,
+        coordinate: (scaled as number) + offset,
         // @ts-expect-error can't use Date as an index
         value: duplicateDomain ? duplicateDomain[entry] : entry,
         index,
@@ -339,8 +339,8 @@ export const truncateByDomain = (
     return value;
   }
 
-  const minValue = Math.min(domain[0], domain[1]);
-  const maxValue = Math.max(domain[0], domain[1]);
+  const minValue = Math.min(domain[0] as number, domain[1] as number);
+  const maxValue = Math.max(domain[0] as number, domain[1] as number);
 
   const result: [number, number] = [value[0], value[1]];
   if (!isNumber(value[0]) || value[0] < minValue) {
@@ -483,9 +483,9 @@ export const getStackedData = (
       const value = getValueByDataKey(data[pointIndex], dataKeys[seriesIndex], 0);
       if (Array.isArray(value) && value.length === 2 && isNumber(value[0]) && isNumber(value[1])) {
         // eslint-disable-next-line prefer-destructuring,no-param-reassign
-        point[0] = value[0];
+        point[0] = value[0] as number;
         // eslint-disable-next-line prefer-destructuring,no-param-reassign
-        point[1] = value[1];
+        point[1] = value[1] as number;
       }
     });
   });
@@ -559,7 +559,7 @@ export function getCateCoordinateOfLine<T extends Record<string, unknown>>({
   if (!isNumber(scaled)) {
     return null;
   }
-  return scaled;
+  return scaled as number;
 }
 
 export const getCateCoordinateOfBar = ({
@@ -592,7 +592,7 @@ export const getCateCoordinateOfBar = ({
   if (!isNumber(scaled)) {
     return null;
   }
-  return scaled - bandSize / 2 + offset;
+  return (scaled as number) - bandSize / 2 + offset;
 };
 
 export const getBaseValueOfBar = ({ numericAxis }: { numericAxis: BaseAxisWithScale }): number | unknown => {
@@ -624,13 +624,17 @@ const getDomainOfSingle = (data: ReadonlyArray<ReadonlyArray<unknown>>): number[
   let max = -Infinity;
   for (const value of data.flat(2)) {
     if (isNumber(value)) {
-      min = Math.min(min, value);
-      max = Math.max(max, value);
+      min = Math.min(min, value as number);
+      max = Math.max(max, value as number);
     }
   }
   return [min, max];
 };
 
+/**
+ * @ensures Object.is(result[0], domain[0] === Infinity ? 0 : domain[0])
+ * @ensures Object.is(result[1], domain[1] === -Infinity ? 0 : domain[1])
+ */
 const makeDomainFinite = (domain: NumberDomain): NumberDomain => {
   return [domain[0] === Infinity ? 0 : domain[0], domain[1] === -Infinity ? 0 : domain[1]];
 };
@@ -658,7 +662,7 @@ export const getDomainOfStackGroups = (
             if (!isWellBehavedNumber(s[0]) || !isWellBehavedNumber(s[1])) {
               return res;
             }
-            return [Math.min(res[0], s[0]), Math.max(res[1], s[1])];
+            return [Math.min(res[0], s[0] as number), Math.max(res[1], s[1] as number)];
           },
           [Infinity, -Infinity],
         );

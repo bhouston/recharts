@@ -1070,7 +1070,7 @@ function PieSectors(props: PieSectorsProps) {
  * @ensures number: implies(typeof value === 'number', result === (value !== 0 && !Number.isNaN(value)))
  * @ensures other: implies(typeof value === 'string' || value === null || value === undefined, !result)
  */
-function isNonZeroNumber(value: unknown): value is number {
+function isNonZeroNumber(value: unknown): boolean {
   return isNumber(value) && value !== 0;
 }
 

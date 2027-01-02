@@ -599,10 +599,10 @@ export function CartesianGrid(propsWithFillObjects: Props) {
   };
   const propsIncludingDefaults: CartesianGridInternalProps = {
     ...resolveDefaultProps(props, defaultCartesianGridProps),
-    x: isNumber(props.x) ? props.x : offset.left,
-    y: isNumber(props.y) ? props.y : offset.top,
-    width: isNumber(props.width) ? props.width : offset.width,
-    height: isNumber(props.height) ? props.height : offset.height,
+    x: isNumber(props.x) ? props.x as number : offset.left,
+    y: isNumber(props.y) ? props.y as number : offset.top,
+    width: isNumber(props.width) ? props.width as number : offset.width,
+    height: isNumber(props.height) ? props.height as number : offset.height,
   };
 
   const { xAxisId, yAxisId, x, y, width, height, syncWithTicks, horizontalValues, verticalValues } =

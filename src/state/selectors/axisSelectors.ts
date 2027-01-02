@@ -968,7 +968,7 @@ export const combineDomainOfAllAppliedNumericalValuesIncludingErrorValues = (
   }
 
   if (isWellBehavedNumber(lowerEnd) && isWellBehavedNumber(upperEnd)) {
-    return [lowerEnd, upperEnd];
+    return [(lowerEnd as number), (upperEnd as number)];
   }
   return undefined;
 };
@@ -999,7 +999,7 @@ const selectDomainOfAllAppliedNumericalValuesIncludingErrorValues: (
 function onlyAllowNumbersAndStringsAndDates(item: { value: unknown }): string | number | Date | undefined {
   const { value } = item;
   if (isNumOrStr(value) || value instanceof Date) {
-    return value;
+    return (value as string | number | Date);
   }
   return undefined;
 }
@@ -1522,12 +1522,12 @@ const selectCalculatedPadding: (
     const rangeWidth = layout === 'vertical' ? offset.height : offset.width;
 
     if (padding === 'gap') {
-      return (smallestDistanceInPercent * rangeWidth) / 2;
+      return ((smallestDistanceInPercent as number) * rangeWidth) / 2;
     }
 
     if (padding === 'no-gap') {
-      const gap = getPercentValue(barCategoryGap, smallestDistanceInPercent * rangeWidth);
-      const halfBand = (smallestDistanceInPercent * rangeWidth) / 2;
+      const gap = getPercentValue(barCategoryGap, (smallestDistanceInPercent as number) * rangeWidth);
+      const halfBand = ((smallestDistanceInPercent as number) * rangeWidth) / 2;
       return halfBand - gap - ((halfBand - gap) / rangeWidth) * gap;
     }
 
@@ -2184,7 +2184,7 @@ export const combineAxisTicks = (
         }
         return {
           index,
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           offset,
         };
@@ -2203,7 +2203,7 @@ export const combineAxisTicks = (
           return null;
         }
         return {
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           index,
           offset,
@@ -2220,7 +2220,7 @@ export const combineAxisTicks = (
         if (!isWellBehavedNumber(scaled)) {
           return null;
         }
-        return { coordinate: scaled + offset, value: entry, index, offset };
+        return { coordinate: (scaled as number) + offset, value: entry, index, offset };
       })
       .filter(isNotNil);
   }
@@ -2234,7 +2234,7 @@ export const combineAxisTicks = (
         return null;
       }
       return {
-        coordinate: scaled + offset,
+        coordinate: (scaled as number) + offset,
         // @ts-expect-error can't use Date as index
         value: duplicateDomain ? duplicateDomain[entry] : entry,
         index,
@@ -2323,7 +2323,7 @@ export const combineGraphicalItemTicks = (
           return null;
         }
         return {
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           index,
           offset,
@@ -2340,7 +2340,7 @@ export const combineGraphicalItemTicks = (
         if (!isWellBehavedNumber(scaled)) {
           return null;
         }
-        return { coordinate: scaled + offset, value: entry, index, offset };
+        return { coordinate: (scaled as number) + offset, value: entry, index, offset };
       })
       .filter(isNotNil);
   }
@@ -2354,7 +2354,7 @@ export const combineGraphicalItemTicks = (
         return null;
       }
       return {
-        coordinate: scaled + offset,
+        coordinate: (scaled as number) + offset,
         // @ts-expect-error can't use unknown as index
         value: duplicateDomain ? duplicateDomain[entry] : entry,
         index,

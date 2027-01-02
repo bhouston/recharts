@@ -706,7 +706,7 @@ type SankeyTooltipPayload = { payload: SankeyNode | SankeyLink; name: unknown; v
  * @param value fill or stroke
  * @ensures result === (typeof value === 'string' && value !== 'none')
  */
-function isPaint(value: unknown): value is string {
+function isPaint(value: unknown): boolean {
   return typeof value === 'string' && value !== 'none';
 }
 
@@ -726,10 +726,10 @@ function getRenderedPaint(props: PaintedProps | undefined, key: 'fill' | 'stroke
   const { style } = props;
   const fromStyle: unknown = style != null && typeof style === 'object' ? Reflect.get(style, key) : undefined;
   if (fromStyle != null) {
-    return isPaint(fromStyle) ? fromStyle : undefined;
+    return isPaint(fromStyle) && typeof fromStyle === 'string' ? fromStyle : undefined;
   }
   const fromAttribute = props[key];
-  return isPaint(fromAttribute) ? fromAttribute : undefined;
+  return isPaint(fromAttribute) && typeof fromAttribute === 'string' ? fromAttribute : undefined;
 }
 
 const getPayloadOfTooltip = (
@@ -1841,7 +1841,7 @@ function SankeyImpl(props: InternalSankeyProps) {
     [onClick],
   );
 
-  if (!isPositiveNumber(width) || !isPositiveNumber(height) || !data || !data.links || !data.nodes) {
+  if (!isPositiveNumber(width) || !isPositiveNumber(height) || typeof width !== 'number' || typeof height !== 'number' || !data || !data.links || !data.nodes) {
     return null;
   }
 

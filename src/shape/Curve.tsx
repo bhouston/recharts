@@ -304,9 +304,9 @@ export const getPath = ({
   const formatPoints: ReadonlyArray<NullableCoordinate> = connectNulls ? points.filter(defined) : points;
   let lineFunction: D3LineCurve<Coordinate> | D3AreaCurve<Coordinate>;
   if (layout === 'vertical' && isNumber(baseLine)) {
-    lineFunction = shapeArea<Coordinate>().y(getY).x1(getX).x0(baseLine);
+    lineFunction = shapeArea<Coordinate>().y(getY).x1(getX).x0(baseLine as number);
   } else if (isNumber(baseLine)) {
-    lineFunction = shapeArea<Coordinate>().x(getX).y1(getY).y0(baseLine);
+    lineFunction = shapeArea<Coordinate>().x(getX).y1(getY).y0(baseLine as number);
   } else {
     lineFunction = shapeLine<Coordinate>().x(getX).y(getY);
   }

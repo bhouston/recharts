@@ -23,7 +23,7 @@ export const mathSign = (value: float64) => {
 /**
  * @ensures result === (typeof value === 'number' && Number.isNaN(value))
  */
-export const isNan = (value: unknown): value is float64 => {
+export const isNan = (value: unknown): boolean => {
   // eslint-disable-next-line eqeqeq
   return typeof value == 'number' && value != +value;
 };
@@ -42,7 +42,7 @@ export const isPercent = (value: string | number | undefined): value is Percent 
  * @ensures nan: implies(typeof value === 'number', result === !Number.isNaN(value))
  * @ensures text: implies(typeof value === 'string' || typeof value === 'boolean' || value === null || value === undefined, !result)
  */
-export const isNumber = (value: unknown): value is float64 =>
+export const isNumber = (value: unknown): boolean =>
   (typeof value === 'number' || value instanceof Number) && !isNan(value);
 
 /**
@@ -50,7 +50,7 @@ export const isNumber = (value: unknown): value is float64 =>
  * @ensures number: implies(typeof value === 'number', result === !Number.isNaN(value))
  * @ensures other: implies(value === null || value === undefined || typeof value === 'boolean', !result)
  */
-export const isNumOrStr = (value: unknown): value is float64 | string => isNumber(value) || typeof value === 'string';
+export const isNumOrStr = (value: unknown): boolean => isNumber(value) || typeof value === 'string';
 
 let idCounter = 0;
 export const uniqueId = (prefix?: string) => {
@@ -93,7 +93,7 @@ export const getPercentValue = (
     const index = percent.indexOf('%');
     value = (totalValue * parseFloat((percent as string).slice(0, index))) / 100;
   } else {
-    value = +percent;
+    value = +(percent as string | number);
   }
 
   if (isNan(value)) {
@@ -170,7 +170,7 @@ export function interpolate(
   animationElapsedTime: number,
 ): number | null | undefined {
   if (isNumber(start) && isNumber(end)) {
-    return round(start + animationElapsedTime * (end - start));
+    return round((start as number) + animationElapsedTime * ((end as number) - (start as number)));
   }
   return end;
 }

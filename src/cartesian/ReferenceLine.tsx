@@ -200,7 +200,7 @@ const getHorizontalLineEndPoints = (
     return null;
   }
 
-  if (ifOverflow === 'discard' && !yAxisScale.isInRange(coord)) {
+  if (ifOverflow === 'discard' && !yAxisScale.isInRange(coord as number)) {
     return null;
   }
 
@@ -208,7 +208,7 @@ const getHorizontalLineEndPoints = (
     { x: x + width, y: coord },
     { x, y: coord },
   ];
-  return yAxisOrientation === 'left' ? points.reverse() : points;
+  return yAxisOrientation === 'left' ? (points as { x: number; y: number; }[]).reverse() : (points as { x: number; y: number; }[]);
 };
 
 const getVerticalLineEndPoints = (
@@ -226,7 +226,7 @@ const getVerticalLineEndPoints = (
     return null;
   }
 
-  if (ifOverflow === 'discard' && !xAxisScale.isInRange(coord)) {
+  if (ifOverflow === 'discard' && !xAxisScale.isInRange(coord as number)) {
     return null;
   }
 
@@ -234,7 +234,7 @@ const getVerticalLineEndPoints = (
     { x: coord, y: y + height },
     { x: coord, y },
   ];
-  return xAxisOrientation === 'top' ? points.reverse() : points;
+  return xAxisOrientation === 'top' ? (points as { x: number; y: number; }[]).reverse() : (points as { x: number; y: number; }[]);
 };
 
 const getSegmentLineEndPoints = (

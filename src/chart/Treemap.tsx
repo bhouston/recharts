@@ -1694,7 +1694,7 @@ function TreemapDispatchInject(
   const dispatch = useAppDispatch();
   const width = useChartWidth();
   const height = useChartHeight();
-  if (!isPositiveNumber(width) || !isPositiveNumber(height)) {
+  if (!isPositiveNumber(width) || !isPositiveNumber(height) || typeof width !== 'number' || typeof height !== 'number') {
     return null;
   }
   const { id: externalId } = props;

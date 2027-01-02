@@ -80,7 +80,7 @@ export function numericalDomainSpecifiedWithoutRequiringData(
     }
 
     if (isWellBehavedNumber(providedMax)) {
-      finalMax = providedMax;
+      finalMax = providedMax as number;
     } else if (typeof providedMax === 'function') {
       // The user function expects the data to be provided as an argument
       return undefined;
@@ -168,7 +168,7 @@ export function parseNumericalUserDomain(
         finalMax = Math.max(...dataDomain);
       }
     } else if (isNumber(providedMax)) {
-      finalMax = providedMax;
+      finalMax = providedMax as number;
     } else if (typeof providedMax === 'function') {
       try {
         if (dataDomain != null) {

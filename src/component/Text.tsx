@@ -431,7 +431,7 @@ const calculateWordsByLines = (
     return originalResult;
   }
 
-  const overflows = originalResult.length > maxLines || findLongestLine(originalResult).width > Number(lineWidth);
+  const overflows = originalResult.length > (maxLines as number) || findLongestLine(originalResult).width > Number(lineWidth);
   if (!overflows) {
     return originalResult;
   }
@@ -450,7 +450,7 @@ const calculateWordsByLines = (
       middle,
       breakAll,
       style,
-      maxLines,
+      (maxLines as number),
       lineWidth,
       spaceWidth,
       scaleToFit,
@@ -572,11 +572,11 @@ export type TextPathBackgroundGeometry = {
 
 export function resolveBackgroundPadding(padding: TextBackgroundProps['padding']): { x: number; y: number } {
   if (isNumber(padding)) {
-    return { x: padding, y: padding };
+    return { x: padding as number, y: (padding as number) };
   }
   return {
-    x: padding?.x ?? defaultBackgroundPadding.x,
-    y: padding?.y ?? defaultBackgroundPadding.y,
+    x: (padding as { x?: number; y?: number; } | undefined)?.x ?? defaultBackgroundPadding.x,
+    y: (padding as { x?: number; y?: number; } | undefined)?.y ?? defaultBackgroundPadding.y,
   };
 }
 
@@ -664,7 +664,7 @@ function resolveTextPathStartOffset(
     return resolvedOffset;
   }
   if (isNumber(startOffset)) {
-    return startOffset;
+    return startOffset as number;
   }
   if (typeof startOffset === 'string') {
     const parsedOffset = Number.parseFloat(startOffset);
@@ -684,8 +684,8 @@ function resolveBackgroundStrokeWidth(strokeWidth: TextBackgroundProps['strokeWi
   if (strokeWidth == null) {
     return 1;
   }
-  const parsedStrokeWidth = isNumber(strokeWidth) ? strokeWidth : Number.parseFloat(strokeWidth);
-  return Number.isFinite(parsedStrokeWidth) ? Math.max(0, parsedStrokeWidth) : 1;
+  const parsedStrokeWidth = isNumber(strokeWidth) ? strokeWidth : Number.parseFloat(strokeWidth as string);
+  return Number.isFinite(parsedStrokeWidth) ? Math.max(0, parsedStrokeWidth as number) : 1;
 }
 
 function resolveBackgroundSettings(background: Props['background']): TextBackgroundProps | undefined {
@@ -754,8 +754,8 @@ export const Text = forwardRef<SVGTextElement, Props>((outsideProps, ref) => {
   const { startOffset, ...textElementProps } = textProps;
   const { width } = textProps;
 
-  const x = Number(propsX) + (isNumber(dx) ? dx : 0);
-  const y = Number(propsY) + (isNumber(dy) ? dy : 0);
+  const x = Number(propsX) + (isNumber(dx) ? dx as number : 0);
+  const y = Number(propsY) + (isNumber(dy) ? dy as number : 0);
 
   const styleTemp: CSSProperties = useMemo(() => {
     return cssStylesToSvgStyles({
@@ -780,7 +780,7 @@ export const Text = forwardRef<SVGTextElement, Props>((outsideProps, ref) => {
     const firstLine = wordsByLines[0];
     if (scaleToFit && firstLine != null) {
       const lineWidth = firstLine.width;
-      transformsMemo.push(`scale(${isNumber(width) && isNumber(lineWidth) ? width / lineWidth : 1})`);
+      transformsMemo.push(`scale(${isNumber(width) && isNumber(lineWidth) ? (width as number) / (lineWidth as number) : 1})`);
     }
     if (angle && textPath == null) {
       /*

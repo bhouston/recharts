@@ -287,7 +287,7 @@ const getLabel = (props: Props): RenderableText => {
 /**
  * @ensures function: result === (typeof content === 'function')
  */
-export const isLabelContentAFunction = (content: unknown): content is (props: Props) => React.ReactNode => {
+export const isLabelContentAFunction = (content: unknown): content is Function => {
   return content != null && typeof content === 'function';
 };
 
@@ -352,7 +352,7 @@ const renderRadialLabel = (
     A${radius},${radius},0,1,${direction ? 0 : 1},
     ${endPoint.x},${endPoint.y}`;
   const resolvedStartOffset = isNumber(requestedStartOffset)
-    ? requestedStartOffset + pathPadding
+    ? (requestedStartOffset as number) + pathPadding
     : (requestedStartOffset ?? (pathPadding || undefined));
   return (
     <Text
@@ -651,7 +651,7 @@ const parseLabel = (
   }
 
   if (isNumOrStr(label)) {
-    return <Label key="label-implicit" value={label} {...commonProps} />;
+    return <Label key="label-implicit" value={(label as string | number)} {...commonProps} />;
   }
 
   if (isValidElement(label)) {

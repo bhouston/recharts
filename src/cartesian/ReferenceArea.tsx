@@ -164,7 +164,7 @@ type StringFillProps = Omit<Props, 'fill'> & { fill?: string };
  * @ensures finite: implies(typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y), result !== null)
  */
 const toCoordinate = (x: float64 | undefined, y: float64 | undefined): Coordinate | null =>
-  isWellBehavedNumber(x) && isWellBehavedNumber(y) ? { x, y } : null;
+  isWellBehavedNumber(x) && isWellBehavedNumber(y) ? { x: x as number, y: y as number } : null;
 
 const getRect = (
   hasX1: boolean,

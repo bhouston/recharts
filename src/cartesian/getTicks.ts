@@ -158,7 +158,7 @@ export function getTicks(
   }
 
   if (isNumber(interval) || Global.isSsr) {
-    return getNumberIntervalTicks(ticks, isNumber(interval) ? interval : 0) ?? [];
+    return getNumberIntervalTicks(ticks, isNumber(interval) ? interval as number : 0) ?? [];
   }
 
   let candidates: ReadonlyArray<CartesianTickItem> = [];

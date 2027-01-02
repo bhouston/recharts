@@ -242,7 +242,7 @@ export const ReportChartSize = (props: {
   }
 
   useEffect(() => {
-    if (!isPanorama && isPositiveNumber(width) && isPositiveNumber(height)) {
+    if (!isPanorama && isPositiveNumber(width) && isPositiveNumber(height) && typeof width === 'number' && typeof height === 'number') {
       dispatch(setChartSize({ width, height }));
     }
   }, [dispatch, isPanorama, width, height]);

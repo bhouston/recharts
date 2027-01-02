@@ -1194,16 +1194,18 @@ const getEventHandlerOfChild =
     return null;
   };
 
+type ChildEventHandlers = Record<`on${string}` | `dangerously${string}`, (e: Event) => void>;
+
 export const adaptEventsOfChild = (
   props: RecordString<any>,
   data: any,
   index: number,
-): RecordString<(e?: Event) => any> | null => {
+): ChildEventHandlers | null => {
   if (props === null || (typeof props !== 'object' && typeof props !== 'function')) {
     return null;
   }
 
-  let out: RecordString<(e: Event) => void> | null = null;
+  let out: ChildEventHandlers | null = null;
 
   Object.keys(props).forEach((key: string) => {
     const item = (props as any)[key];

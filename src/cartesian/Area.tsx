@@ -744,11 +744,11 @@ function interpolateScalarBaseLine(
 ): BaseLineType {
   if (isNumber(baseLine)) {
     const previousNumberBaseLine = isNumber(prevBaseLine) ? prevBaseLine : undefined;
-    return interpolate(previousNumberBaseLine, baseLine, animationElapsedTime);
+    return interpolate(previousNumberBaseLine as number | undefined, baseLine as number, animationElapsedTime);
   }
   if (isNullish(baseLine) || isNan(baseLine)) {
     const previousNumberBaseLine = isNumber(prevBaseLine) ? prevBaseLine : undefined;
-    return interpolate(previousNumberBaseLine, 0, animationElapsedTime);
+    return interpolate(previousNumberBaseLine as number | undefined, 0, animationElapsedTime);
   }
   return baseLine;
 }
@@ -1030,7 +1030,7 @@ export const getBaseValue = (
   const baseValue: BaseValue | undefined = itemBaseValue ?? chartBaseValue;
 
   if (isNumber(baseValue)) {
-    return baseValue;
+    return baseValue as number;
   }
 
   const numericAxis = layout === 'horizontal' ? yAxis : xAxis;

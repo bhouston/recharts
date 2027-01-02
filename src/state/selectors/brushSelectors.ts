@@ -22,10 +22,10 @@ export const selectBrushDimensions: (state: RechartsRootState) => BrushDimension
   [selectBrushSettings, selectChartOffsetInternal, selectMargin],
   (brushSettings, offset, margin): BrushDimensions => ({
     height: brushSettings.height,
-    x: isNumber(brushSettings.x) ? brushSettings.x : offset.left,
+    x: isNumber(brushSettings.x) ? brushSettings.x as number : offset.left,
     y: isNumber(brushSettings.y)
-      ? brushSettings.y
+      ? brushSettings.y as number
       : offset.top + offset.height + offset.brushBottom - (margin?.bottom || 0),
-    width: isNumber(brushSettings.width) ? brushSettings.width : offset.width,
+    width: isNumber(brushSettings.width) ? brushSettings.width as number : offset.width,
   }),
 );

@@ -398,7 +398,7 @@ const combineTicksOfTooltipAxis = (
           return null;
         }
         return {
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           index,
           offset,
@@ -416,7 +416,7 @@ const combineTicksOfTooltipAxis = (
         return null;
       }
       return {
-        coordinate: scaled + offset,
+        coordinate: (scaled as number) + offset,
         // @ts-expect-error can't use Date as an index
         value: duplicateDomain ? duplicateDomain[entry] : entry,
         index,

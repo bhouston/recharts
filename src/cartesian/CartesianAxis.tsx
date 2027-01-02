@@ -258,7 +258,7 @@ function getTickLineCoord(
       break;
   }
 
-  return { line: { x1, y1, x2, y2 }, tick: { x: tx, y: ty } };
+  return { line: { x1, y1, x2, y2 }, tick: { x: tx as number, y: (ty as number) } };
 }
 
 /**
