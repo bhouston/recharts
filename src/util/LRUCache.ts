@@ -1,12 +1,13 @@
+import type { float64 } from '@verifyscript/core';
 /**
  * Simple LRU (Least Recently Used) cache implementation
  */
 export class LRUCache<K, V> {
   private cache = new Map<K, V>();
 
-  private maxSize: number;
+  private maxSize: float64;
 
-  constructor(maxSize: number) {
+  constructor(maxSize: float64) {
     this.maxSize = maxSize;
   }
 
@@ -41,7 +42,10 @@ export class LRUCache<K, V> {
     this.cache.clear();
   }
 
-  size(): number {
+  /**
+   * @ensures Object.is(result, this.cache.size)
+   */
+  size(): float64 {
     return this.cache.size;
   }
 }

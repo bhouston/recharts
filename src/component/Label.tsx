@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import {
   cloneElement,
@@ -283,11 +284,19 @@ const getLabel = (props: Props): RenderableText => {
   return label;
 };
 
-export const isLabelContentAFunction = (content: unknown): content is (props: Props) => React.ReactNode => {
+/**
+ * @ensures function: result === (typeof content === 'function')
+ */
+export const isLabelContentAFunction = (content: unknown): content is Function => {
   return content != null && typeof content === 'function';
 };
 
-const getDeltaAngle = (startAngle: number, endAngle: number) => {
+/**
+ * @ensures limit: !(result > 360) && !(result < -360)
+ * @ensures sign: implies(endAngle - startAngle > 0, !(result < 0)) && implies(endAngle - startAngle < 0, !(result > 0))
+ * @ensures same: implies(endAngle - startAngle === 0, result === 0)
+ */
+const getDeltaAngle = (startAngle: float64, endAngle: float64) => {
   const sign = mathSign(endAngle - startAngle);
   const deltaAngle = Math.min(Math.abs(endAngle - startAngle), 360);
 
@@ -343,7 +352,7 @@ const renderRadialLabel = (
     A${radius},${radius},0,1,${direction ? 0 : 1},
     ${endPoint.x},${endPoint.y}`;
   const resolvedStartOffset = isNumber(requestedStartOffset)
-    ? requestedStartOffset + pathPadding
+    ? (requestedStartOffset as number) + pathPadding
     : (requestedStartOffset ?? (pathPadding || undefined));
   return (
     <Text
@@ -642,7 +651,7 @@ const parseLabel = (
   }
 
   if (isNumOrStr(label)) {
-    return <Label key="label-implicit" value={label} {...commonProps} />;
+    return <Label key="label-implicit" value={(label as string | number)} {...commonProps} />;
   }
 
   if (isValidElement(label)) {

@@ -41,6 +41,10 @@ export type GraphicalItemDataKeySource = {
  * @param layout chart layout
  * @param axisType kind of the axis
  * @returns true if graphical items in this layout show their value on this axis
+ * @ensures none: implies(layout === undefined, !result)
+ * @ensures cartesian: implies(result, implies(layout === 'horizontal', axisType === 'yAxis') && implies(layout === 'vertical', axisType === 'xAxis'))
+ * @ensures polar: implies(result, implies(layout === 'centric', axisType === 'radiusAxis') && implies(layout === 'radial', axisType === 'angleAxis'))
+ * @ensures value: implies(layout === 'horizontal' && axisType === 'yAxis' || layout === 'vertical' && axisType === 'xAxis' || layout === 'centric' && axisType === 'radiusAxis' || layout === 'radial' && axisType === 'angleAxis', result)
  */
 export function isValueAxis(layout: LayoutType | undefined, axisType: AllAxisTypes): boolean {
   return (
@@ -62,6 +66,7 @@ export function isValueAxis(layout: LayoutType | undefined, axisType: AllAxisTyp
  * @param layout chart layout
  * @param axisType kind of the axis
  * @returns dataKey to use when reading the item value on this axis
+ * @ensures none: implies(itemDataKey === undefined && axisDataKey === undefined, result === undefined)
  */
 export function getDataKeyOnAxis(
   itemDataKey: DataKey<any> | undefined,

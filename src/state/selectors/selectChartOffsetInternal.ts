@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { createSelector } from 'reselect';
 
 import { selectLegendSettings, selectLegendSize } from './legendSelectors';
@@ -17,7 +18,10 @@ import { selectAllXAxes, selectAllYAxes } from './selectAllAxes';
 import { DEFAULT_X_AXIS_HEIGHT, DEFAULT_Y_AXIS_WIDTH } from '../../util/Constants';
 import { RechartsRootState } from '../store';
 
-export const selectBrushHeight = (state: RechartsRootState) => state.brush.height;
+/**
+ * @ensures Object.is(result, state.brush.height)
+ */
+export const selectBrushHeight = (state: RechartsRootState): float64 => state.brush.height;
 
 export function selectLeftAxesOffset(state: RechartsRootState): number {
   const yAxes = selectAllYAxes(state);

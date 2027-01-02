@@ -10,6 +10,8 @@ export function getStackSeriesIdentifier(
  * Returns identifier for stack series which is one individual graphical item in the stack.
  * @param graphicalItem - The graphical item representing the series in the stack.
  * @return The identifier for the series in the stack
+ * @ensures none: implies(graphicalItem === undefined, result === undefined)
+ * @ensures id: implies(graphicalItem !== undefined, result === graphicalItem.id)
  */
 export function getStackSeriesIdentifier(
   graphicalItem: MaybeStackedGraphicalItem | undefined,

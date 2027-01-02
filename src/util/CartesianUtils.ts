@@ -1,6 +1,15 @@
-import { Coordinate, RectangleCoordinate, RectanglePosition, Size } from './types';
+import type { float64 } from '@verifyscript/core';
+import { Coordinate, RectangleCoordinate, Size } from './types';
 
-export const rectWithPoints = ({ x: x1, y: y1 }: Coordinate, { x: x2, y: y2 }: Coordinate): RectanglePosition => ({
+/**
+ * @ensures corner: implies(x1 <= x2 && y1 <= y2, result.x === x1 && result.y === y1)
+ * @ensures order: implies(x2 <= x1 && y2 <= y1, result.x === x2 && result.y === y2)
+ * @ensures size: Object.is(result.width, Math.abs(x2 - x1)) && Object.is(result.height, Math.abs(y2 - y1))
+ */
+export const rectWithPoints = (
+  { x: x1, y: y1 }: Coordinate,
+  { x: x2, y: y2 }: Coordinate,
+): { readonly x: float64; readonly y: float64; readonly width: float64; readonly height: float64 } => ({
   x: Math.min(x1, x2),
   y: Math.min(y1, y2),
   width: Math.abs(x2 - x1),
@@ -11,13 +20,29 @@ export const rectWithPoints = ({ x: x1, y: y1 }: Coordinate, { x: x2, y: y2 }: C
  * Compute the x, y, width, and height of a box from two reference points.
  * @param  {Object} coords     x1, x2, y1, and y2
  * @return {Object} object
+ * @ensures corner: implies(x1 <= x2 && y1 <= y2, result.x === x1 && result.y === y1)
+ * @ensures size: Object.is(result.width, Math.abs(x2 - x1)) && Object.is(result.height, Math.abs(y2 - y1))
  */
-export const rectWithCoords = ({ x1, y1, x2, y2 }: RectangleCoordinate): RectanglePosition =>
-  rectWithPoints({ x: x1, y: y1 }, { x: x2, y: y2 });
+export const rectWithCoords = ({
+  x1,
+  y1,
+  x2,
+  y2,
+}: RectangleCoordinate): {
+  readonly x: float64;
+  readonly y: float64;
+  readonly width: float64;
+  readonly height: float64;
+} => {
+  const rect = rectWithPoints({ x: x1, y: y1 }, { x: x2, y: y2 });
+  return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+};
 
 /** Normalizes the angle so that 0 <= angle < 180.
  * @param {number} angle Angle in degrees.
- * @return {number} the normalized angle with a value of at least 0 and never greater or equal to 180. */
+ * @return {number} the normalized angle with a value of at least 0 and never greater or equal to 180.
+ * @ensures range: implies(Number.isFinite(angle), 0 <= result && result < 180)
+ */
 export function normalizeAngle(angle: number) {
   return ((angle % 180) + 180) % 180;
 }
@@ -26,6 +51,8 @@ export function normalizeAngle(angle: number) {
  * @param {Object} size Width and height of the text in a horizontal position.
  * @param {number} angle Angle in degrees in which the text is displayed.
  * @return {number} The width of the largest horizontal line that fits inside a rectangle that is displayed at an angle.
+ * @requires Number.isFinite(width) && Number.isFinite(height) && width > 0 && height >= 0 && Number.isFinite(angle)
+ * @ensures positive: result >= 0 || Number.isNaN(result)
  */
 export const getAngledRectangleWidth = ({ width, height }: Size, angle: number | undefined = 0) => {
   // Ensure angle is >= 0 && < 180

@@ -117,6 +117,9 @@ export const useMargin = (): Margin | undefined => {
   return useAppSelector(state => state.layout.margin);
 };
 
+/**
+ * @ensures result === state.layout.layoutType
+ */
 export const selectChartLayout = (state: RechartsRootState): LayoutType => state.layout.layoutType;
 
 /**
@@ -155,6 +158,10 @@ export const useCartesianChartLayout = (): CartesianLayout | undefined => {
   return undefined;
 };
 
+/**
+ * @ensures polar: implies(state.layout.layoutType === 'centric' || state.layout.layoutType === 'radial', result === state.layout.layoutType)
+ * @ensures cartesian: implies(state.layout.layoutType === 'horizontal' || state.layout.layoutType === 'vertical', result === undefined)
+ */
 export const selectPolarChartLayout = (state: RechartsRootState): PolarLayout | undefined => {
   const layout = state.layout.layoutType;
   if (layout === 'centric' || layout === 'radial') {
@@ -235,7 +242,7 @@ export const ReportChartSize = (props: {
   }
 
   useEffect(() => {
-    if (!isPanorama && isPositiveNumber(width) && isPositiveNumber(height)) {
+    if (!isPanorama && isPositiveNumber(width) && isPositiveNumber(height) && typeof width === 'number' && typeof height === 'number') {
       dispatch(setChartSize({ width, height }));
     }
   }, [dispatch, isPanorama, width, height]);

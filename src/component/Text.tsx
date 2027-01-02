@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import {
   CSSProperties,
@@ -113,6 +114,9 @@ const calculateWordWidths = ({ children, breakAll, style }: CalculateWordWidthsP
  */
 export type TextAnchor = 'start' | 'middle' | 'end' | 'inherit';
 
+/**
+ * @ensures result === (value === 'start' || value === 'middle' || value === 'end' || value === 'inherit')
+ */
 export function isValidTextAnchor(value: string | undefined): value is TextAnchor {
   return value === 'start' || value === 'middle' || value === 'end' || value === 'inherit';
 }
@@ -129,6 +133,9 @@ export type TextVerticalAnchor = 'start' | 'middle' | 'end';
  */
 export type RenderableText = string | number | boolean | null | undefined;
 
+/**
+ * @ensures text: result === (val === null || val === undefined || typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean')
+ */
 export function isRenderableText(val: unknown): val is RenderableText {
   return isNullish(val) || typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean';
 }
@@ -424,7 +431,7 @@ const calculateWordsByLines = (
     return originalResult;
   }
 
-  const overflows = originalResult.length > maxLines || findLongestLine(originalResult).width > Number(lineWidth);
+  const overflows = originalResult.length > (maxLines as number) || findLongestLine(originalResult).width > Number(lineWidth);
   if (!overflows) {
     return originalResult;
   }
@@ -443,7 +450,7 @@ const calculateWordsByLines = (
       middle,
       breakAll,
       style,
-      maxLines,
+      (maxLines as number),
       lineWidth,
       spaceWidth,
       scaleToFit,
@@ -544,17 +551,17 @@ function selectHaloStroke(theme: RechartsTheme): HaloStroke | undefined {
  * The geometry of the text bounding box, in the text's own coordinate system.
  */
 export type TextBox = {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
+  x: float64;
+  y: float64;
+  width: float64;
+  height: float64;
 };
 
 export type TextPathMetrics = {
-  pathLength: number;
-  textLength: number;
-  textHeight: number;
-  startOffset: number;
+  pathLength: float64;
+  textLength: float64;
+  textHeight: float64;
+  startOffset: float64;
 };
 
 export type TextPathBackgroundGeometry = {
@@ -565,11 +572,11 @@ export type TextPathBackgroundGeometry = {
 
 export function resolveBackgroundPadding(padding: TextBackgroundProps['padding']): { x: number; y: number } {
   if (isNumber(padding)) {
-    return { x: padding, y: padding };
+    return { x: padding as number, y: (padding as number) };
   }
   return {
-    x: padding?.x ?? defaultBackgroundPadding.x,
-    y: padding?.y ?? defaultBackgroundPadding.y,
+    x: (padding as { x?: number; y?: number; } | undefined)?.x ?? defaultBackgroundPadding.x,
+    y: (padding as { x?: number; y?: number; } | undefined)?.y ?? defaultBackgroundPadding.y,
   };
 }
 
@@ -625,10 +632,18 @@ export function getTextPathBackgroundGeometry(
   };
 }
 
+/**
+ * @ensures none: implies(a === null, !result)
+ * @ensures same: implies(a !== null, result === (a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height))
+ */
 function isSameTextBox(a: TextBox | null, b: TextBox): boolean {
   return a != null && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 }
 
+/**
+ * @ensures none: implies(a === null, !result)
+ * @ensures same: implies(a !== null, result === (a.pathLength === b.pathLength && a.textLength === b.textLength && a.textHeight === b.textHeight && a.startOffset === b.startOffset))
+ */
 function isSameTextPathMetrics(a: TextPathMetrics | null, b: TextPathMetrics): boolean {
   return (
     a != null &&
@@ -649,7 +664,7 @@ function resolveTextPathStartOffset(
     return resolvedOffset;
   }
   if (isNumber(startOffset)) {
-    return startOffset;
+    return startOffset as number;
   }
   if (typeof startOffset === 'string') {
     const parsedOffset = Number.parseFloat(startOffset);
@@ -669,8 +684,8 @@ function resolveBackgroundStrokeWidth(strokeWidth: TextBackgroundProps['strokeWi
   if (strokeWidth == null) {
     return 1;
   }
-  const parsedStrokeWidth = isNumber(strokeWidth) ? strokeWidth : Number.parseFloat(strokeWidth);
-  return Number.isFinite(parsedStrokeWidth) ? Math.max(0, parsedStrokeWidth) : 1;
+  const parsedStrokeWidth = isNumber(strokeWidth) ? strokeWidth : Number.parseFloat(strokeWidth as string);
+  return Number.isFinite(parsedStrokeWidth) ? Math.max(0, parsedStrokeWidth as number) : 1;
 }
 
 function resolveBackgroundSettings(background: Props['background']): TextBackgroundProps | undefined {
@@ -739,8 +754,8 @@ export const Text = forwardRef<SVGTextElement, Props>((outsideProps, ref) => {
   const { startOffset, ...textElementProps } = textProps;
   const { width } = textProps;
 
-  const x = Number(propsX) + (isNumber(dx) ? dx : 0);
-  const y = Number(propsY) + (isNumber(dy) ? dy : 0);
+  const x = Number(propsX) + (isNumber(dx) ? dx as number : 0);
+  const y = Number(propsY) + (isNumber(dy) ? dy as number : 0);
 
   const styleTemp: CSSProperties = useMemo(() => {
     return cssStylesToSvgStyles({
@@ -765,7 +780,7 @@ export const Text = forwardRef<SVGTextElement, Props>((outsideProps, ref) => {
     const firstLine = wordsByLines[0];
     if (scaleToFit && firstLine != null) {
       const lineWidth = firstLine.width;
-      transformsMemo.push(`scale(${isNumber(width) && isNumber(lineWidth) ? width / lineWidth : 1})`);
+      transformsMemo.push(`scale(${isNumber(width) && isNumber(lineWidth) ? (width as number) / (lineWidth as number) : 1})`);
     }
     if (angle && textPath == null) {
       /*

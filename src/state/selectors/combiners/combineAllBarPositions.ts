@@ -71,7 +71,7 @@ function getBarPositions(
     if (originalSize > 1) {
       originalSize = Math.round(originalSize);
     }
-    const size = isWellBehavedNumber(maxBarSize) ? Math.min(originalSize, maxBarSize) : originalSize;
+    const size = isWellBehavedNumber(maxBarSize) ? Math.min(originalSize, maxBarSize as number) : originalSize;
     result = sizeList.reduce(
       (res: ReadonlyArray<BarWithPosition>, entry: BarCategory, i): ReadonlyArray<BarWithPosition> => [
         ...res,

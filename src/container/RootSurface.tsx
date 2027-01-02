@@ -36,7 +36,7 @@ const MainChartSurface = forwardRef<SVGSVGElement, RootSurfaceProps>((props: Roo
   const height = useChartHeight();
   const hasAccessibilityLayer = useAccessibilityLayer();
 
-  if (!isPositiveNumber(width) || !isPositiveNumber(height)) {
+  if (!isPositiveNumber(width) || !isPositiveNumber(height) || typeof width !== 'number' || typeof height !== 'number') {
     return null;
   }
 

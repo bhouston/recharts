@@ -1,8 +1,15 @@
+import type { float64 } from '@verifyscript/core';
 import get from 'es-toolkit/compat/get';
 import { NonEmptyArray, Percent } from './types';
 import { round } from './round';
 
-export const mathSign = (value: number) => {
+/**
+ * @ensures zero: implies(value === 0, result === 0)
+ * @ensures positive: implies(value > 0, result === 1)
+ * @ensures negative: implies(value < 0, result === -1)
+ * @ensures range: result === -1 || result === 0 || result === 1
+ */
+export const mathSign = (value: float64) => {
   if (value === 0) {
     return 0;
   }
@@ -13,7 +20,10 @@ export const mathSign = (value: number) => {
   return -1;
 };
 
-export const isNan = (value: unknown): value is number => {
+/**
+ * @ensures result === (typeof value === 'number' && Number.isNaN(value))
+ */
+export const isNan = (value: unknown): boolean => {
   // eslint-disable-next-line eqeqeq
   return typeof value == 'number' && value != +value;
 };
@@ -28,10 +38,19 @@ export const isNan = (value: unknown): value is number => {
 export const isPercent = (value: string | number | undefined): value is Percent =>
   typeof value === 'string' && value.length > 1 && value.indexOf('%') === value.length - 1;
 
-export const isNumber = (value: unknown): value is number =>
+/**
+ * @ensures nan: implies(typeof value === 'number', result === !Number.isNaN(value))
+ * @ensures text: implies(typeof value === 'string' || typeof value === 'boolean' || value === null || value === undefined, !result)
+ */
+export const isNumber = (value: unknown): boolean =>
   (typeof value === 'number' || value instanceof Number) && !isNan(value);
 
-export const isNumOrStr = (value: unknown): value is number | string => isNumber(value) || typeof value === 'string';
+/**
+ * @ensures text: implies(typeof value === 'string', result)
+ * @ensures number: implies(typeof value === 'number', result === !Number.isNaN(value))
+ * @ensures other: implies(value === null || value === undefined || typeof value === 'boolean', !result)
+ */
+export const isNumOrStr = (value: unknown): boolean => isNumber(value) || typeof value === 'string';
 
 let idCounter = 0;
 export const uniqueId = (prefix?: string) => {
@@ -74,7 +93,7 @@ export const getPercentValue = (
     const index = percent.indexOf('%');
     value = (totalValue * parseFloat((percent as string).slice(0, index))) / 100;
   } else {
-    value = +percent;
+    value = +(percent as string | number);
   }
 
   if (isNan(value)) {
@@ -151,7 +170,7 @@ export function interpolate(
   animationElapsedTime: number,
 ): number | null | undefined {
   if (isNumber(start) && isNumber(end)) {
-    return round(start + animationElapsedTime * (end - start));
+    return round((start as number) + animationElapsedTime * ((end as number) - (start as number)));
   }
   return end;
 }
@@ -222,6 +241,7 @@ type Nullish = null | undefined;
  * Checks if the value is null or undefined
  * @param value The value to check
  * @returns true if the value is null or undefined
+ * @ensures result === (value === null || value === undefined)
  */
 export const isNullish = (value: unknown): value is Nullish => {
   return value === null || typeof value === 'undefined';
@@ -231,6 +251,8 @@ export const isNullish = (value: unknown): value is Nullish => {
  * Uppercase the first letter of a string
  * @param {string} value The string to uppercase
  * @returns {string} The uppercased string
+ * @ensures rest: result.endsWith(value.slice(1))
+ * @ensures empty: implies(value === '', result === '')
  */
 export const upperFirst = (value: string): string => {
   if (isNullish(value)) {

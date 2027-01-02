@@ -127,8 +127,9 @@ export type ShapeColors = {
  *
  * @param color fill or stroke
  * @returns true if the color is visible
+ * @ensures result === (color !== undefined && color !== 'none' && color !== 'transparent')
  */
-function isPainted(color: string | undefined): color is string {
+function isPainted(color: string | undefined): boolean {
   return color != null && color !== 'none' && color !== 'transparent';
 }
 

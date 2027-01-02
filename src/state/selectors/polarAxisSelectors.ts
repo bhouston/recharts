@@ -123,6 +123,10 @@ export const selectOuterRadius: (state: RechartsRootState) => number | undefined
   },
 );
 
+/**
+ * @ensures missing: implies(polarOptions === null, result[0] === 0 && result[1] === 0)
+ * @ensures given: implies(polarOptions !== null, Object.is(result[0], polarOptions.startAngle) && Object.is(result[1], polarOptions.endAngle))
+ */
 const combineAngleAxisRange = (polarOptions: PolarChartOptions | null): AxisRange => {
   if (polarOptions == null) {
     return [0, 0];

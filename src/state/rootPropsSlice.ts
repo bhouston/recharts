@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { createSlice, PayloadAction, Reducer } from '@reduxjs/toolkit';
 import { StackOffsetType } from '../util/types';
 import { SyncMethod } from '../synchronisation/types';
@@ -17,7 +18,7 @@ export type UpdatableChartOptions = {
    * The className is also passed to the root element of the chart but that's done in the JSX, not through Redux.
    */
   className: string | undefined;
-  maxBarSize: number | undefined;
+  maxBarSize: float64 | undefined;
   stackOffset: StackOffsetType;
   /**
    * Charts that share the same syncId will have their Tooltip and Brush synchronised.

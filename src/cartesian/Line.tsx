@@ -411,6 +411,7 @@ function getTotalLength(mainCurve: SVGPathElement | null): number {
 /**
  * Compute the average x-shift between matched pairs (prev → next).
  * This tells us the overall direction and magnitude of the data movement.
+ * @ensures empty: implies(items.length === 0, result === 0)
  */
 function averageShift(items: ReadonlyArray<AnimationItem<LinePointItem>>): number {
   let total = 0;
@@ -518,6 +519,8 @@ export type Props<DataPointType = any, ValueAxisType = any> = LineSvgProps & Lin
 /**
  * The default dot fill follows the resolved line stroke so that dots read against the curve.
  * A stroke of `none` carries no color, so fall back to the themed fill instead.
+ * @ensures stroke: implies(stroke !== undefined && stroke !== '' && stroke !== 'none', result === stroke)
+ * @ensures fill: implies(stroke === undefined || stroke === '' || stroke === 'none', result === fill)
  */
 function getDotFillFromTheme(stroke: string | undefined, fill: string | undefined): string | undefined {
   return stroke && stroke !== 'none' ? stroke : fill;

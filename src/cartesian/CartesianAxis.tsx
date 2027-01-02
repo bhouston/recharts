@@ -258,13 +258,16 @@ function getTickLineCoord(
       break;
   }
 
-  return { line: { x1, y1, x2, y2 }, tick: { x: tx, y: ty } };
+  return { line: { x1, y1, x2, y2 }, tick: { x: tx as number, y: (ty as number) } };
 }
 
 /**
  * @param orientation The orientation of the axis.
  * @param mirror If true, the ticks are mirrored.
  * @returns The text anchor of the tick.
+ * @ensures left: implies(orientation === 'left', result === (mirror ? 'start' : 'end'))
+ * @ensures right: implies(orientation === 'right', result === (mirror ? 'end' : 'start'))
+ * @ensures middle: (result === 'middle') === (orientation === 'top' || orientation === 'bottom')
  */
 function getTickTextAnchor(orientation: Orientation, mirror: boolean): TextAnchor {
   switch (orientation) {
@@ -281,6 +284,9 @@ function getTickTextAnchor(orientation: Orientation, mirror: boolean): TextAncho
  * @param orientation The orientation of the axis.
  * @param mirror If true, the ticks are mirrored.
  * @returns The vertical text anchor of the tick.
+ * @ensures top: implies(orientation === 'top', result === (mirror ? 'start' : 'end'))
+ * @ensures bottom: implies(orientation === 'bottom', result === (mirror ? 'end' : 'start'))
+ * @ensures middle: (result === 'middle') === (orientation === 'left' || orientation === 'right')
  */
 function getTickVerticalAnchor(orientation: Orientation, mirror: boolean): TextVerticalAnchor {
   switch (orientation) {

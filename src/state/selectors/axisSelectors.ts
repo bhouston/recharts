@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { createSelector } from 'reselect';
 import range from 'es-toolkit/compat/range';
 import { selectChartLayout } from '../../context/chartLayoutContext';
@@ -591,6 +592,11 @@ export const selectSortedDataPoints: (
   return appliedData?.map(item => item.value).sort(sortBy);
 });
 
+/**
+ * @ensures x: implies(axisType === 'xAxis', result === (errorBar.direction === 'x'))
+ * @ensures y: implies(axisType === 'yAxis', result === (errorBar.direction === 'y'))
+ * @ensures other: implies(axisType !== 'xAxis' && axisType !== 'yAxis', !result)
+ */
 export function isErrorBarRelevantForAxisType(axisType: AllAxisTypes, errorBar: ErrorBarsSettings): boolean {
   switch (axisType) {
     case 'xAxis':
@@ -962,7 +968,7 @@ export const combineDomainOfAllAppliedNumericalValuesIncludingErrorValues = (
   }
 
   if (isWellBehavedNumber(lowerEnd) && isWellBehavedNumber(upperEnd)) {
-    return [lowerEnd, upperEnd];
+    return [(lowerEnd as number), (upperEnd as number)];
   }
   return undefined;
 };
@@ -993,7 +999,7 @@ const selectDomainOfAllAppliedNumericalValuesIncludingErrorValues: (
 function onlyAllowNumbersAndStringsAndDates(item: { value: unknown }): string | number | Date | undefined {
   const { value } = item;
   if (isNumOrStr(value) || value instanceof Date) {
-    return value;
+    return (value as string | number | Date);
   }
   return undefined;
 }
@@ -1516,12 +1522,12 @@ const selectCalculatedPadding: (
     const rangeWidth = layout === 'vertical' ? offset.height : offset.width;
 
     if (padding === 'gap') {
-      return (smallestDistanceInPercent * rangeWidth) / 2;
+      return ((smallestDistanceInPercent as number) * rangeWidth) / 2;
     }
 
     if (padding === 'no-gap') {
-      const gap = getPercentValue(barCategoryGap, smallestDistanceInPercent * rangeWidth);
-      const halfBand = (smallestDistanceInPercent * rangeWidth) / 2;
+      const gap = getPercentValue(barCategoryGap, (smallestDistanceInPercent as number) * rangeWidth);
+      const halfBand = ((smallestDistanceInPercent as number) * rangeWidth) / 2;
       return halfBand - gap - ((halfBand - gap) / rangeWidth) * gap;
     }
 
@@ -1816,8 +1822,14 @@ function compareIds(a: CartesianAxisSettings, b: CartesianAxisSettings) {
   return 0;
 }
 
+/**
+ * @ensures Object.is(result, orientation)
+ */
 const pickAxisOrientation = <T>(_state: RechartsRootState, orientation: T): T => orientation;
 
+/**
+ * @ensures result === mirror
+ */
 const pickMirror = (_state: RechartsRootState, _orientation: unknown, mirror: boolean): boolean => mirror;
 
 const selectAllXAxesWithOffsetType: (
@@ -1874,10 +1886,14 @@ export const selectXAxisSize: (state: RechartsRootState, xAxisId: AxisId) => Siz
 
 type AxisOffsetSteps = Record<AxisId, number>;
 
+/**
+ * @ensures top: implies(orientation === 'top', Object.is(result, offset.top))
+ * @ensures bottom: implies(orientation === 'bottom', Object.is(result, chartHeight - offset.bottom))
+ */
 const combineXAxisPositionStartingPoint = (
   offset: ChartOffsetInternal,
   orientation: XAxisOrientation,
-  chartHeight: number,
+  chartHeight: float64,
 ) => {
   switch (orientation) {
     case 'top':
@@ -1889,10 +1905,14 @@ const combineXAxisPositionStartingPoint = (
   }
 };
 
+/**
+ * @ensures left: implies(orientation === 'left', Object.is(result, offset.left))
+ * @ensures right: implies(orientation === 'right', Object.is(result, chartWidth - offset.right))
+ */
 const combineYAxisPositionStartingPoint = (
   offset: ChartOffsetInternal,
   orientation: YAxisOrientation,
-  chartWidth: number,
+  chartWidth: float64,
 ) => {
   switch (orientation) {
     case 'left':
@@ -2164,7 +2184,7 @@ export const combineAxisTicks = (
         }
         return {
           index,
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           offset,
         };
@@ -2183,7 +2203,7 @@ export const combineAxisTicks = (
           return null;
         }
         return {
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           index,
           offset,
@@ -2200,7 +2220,7 @@ export const combineAxisTicks = (
         if (!isWellBehavedNumber(scaled)) {
           return null;
         }
-        return { coordinate: scaled + offset, value: entry, index, offset };
+        return { coordinate: (scaled as number) + offset, value: entry, index, offset };
       })
       .filter(isNotNil);
   }
@@ -2214,7 +2234,7 @@ export const combineAxisTicks = (
         return null;
       }
       return {
-        coordinate: scaled + offset,
+        coordinate: (scaled as number) + offset,
         // @ts-expect-error can't use Date as index
         value: duplicateDomain ? duplicateDomain[entry] : entry,
         index,
@@ -2303,7 +2323,7 @@ export const combineGraphicalItemTicks = (
           return null;
         }
         return {
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           index,
           offset,
@@ -2320,7 +2340,7 @@ export const combineGraphicalItemTicks = (
         if (!isWellBehavedNumber(scaled)) {
           return null;
         }
-        return { coordinate: scaled + offset, value: entry, index, offset };
+        return { coordinate: (scaled as number) + offset, value: entry, index, offset };
       })
       .filter(isNotNil);
   }
@@ -2334,7 +2354,7 @@ export const combineGraphicalItemTicks = (
         return null;
       }
       return {
-        coordinate: scaled + offset,
+        coordinate: (scaled as number) + offset,
         // @ts-expect-error can't use unknown as index
         value: duplicateDomain ? duplicateDomain[entry] : entry,
         index,

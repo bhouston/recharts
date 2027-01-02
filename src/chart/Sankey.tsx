@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import { ComponentType, MouseEvent, ReactElement, ReactNode, SVGProps, useCallback, useMemo, useState } from 'react';
 import maxBy from 'es-toolkit/compat/maxBy';
@@ -18,6 +19,7 @@ import {
   SankeyLink,
   SankeyNode,
   TrapezoidViewBox,
+  RectanglePosition,
 } from '../util/types';
 import { ReportChartMargin, ReportChartSize, useChartHeight, useChartWidth } from '../context/chartLayoutContext';
 import { TooltipPortalContext } from '../context/tooltipPortalContext';
@@ -68,6 +70,9 @@ const interpolationGenerator = (a: number, b: number) => {
   return (animationElapsedTime: number) => ka + kb * animationElapsedTime;
 };
 
+/**
+ * @ensures Object.is(result, node.y + node.dy / 2)
+ */
 const centerY = (node: SankeyNode) => node.y + node.dy / 2;
 
 const cubicValue = (start: number, control1: number, control2: number, end: number, t: number): number => {
@@ -117,7 +122,10 @@ const getSumWithWeightedTarget = (
     return result + centerY(targetNode) * getValue(links[id]);
   }, 0);
 
-const ascendingY = (a: { y: number }, b: { y: number }) => a.y - b.y;
+/**
+ * @ensures Object.is(result, a.y - b.y)
+ */
+const ascendingY = (a: { y: float64 }, b: { y: float64 }) => a.y - b.y;
 
 type NodeAdjacency = {
   sourceNodes: number[];
@@ -674,7 +682,11 @@ export const computeData = ({
   return { nodes: tree, links: newLinks };
 };
 
-const getNodeCoordinateOfTooltip = (item: NodeProps) => {
+/**
+ * @ensures x: Object.is(result.x, item.x + item.width / 2)
+ * @ensures y: Object.is(result.y, item.y + item.height / 2)
+ */
+const getNodeCoordinateOfTooltip = (item: RectanglePosition): { readonly x: float64; readonly y: float64 } => {
   return { x: +item.x + +item.width / 2, y: +item.y + +item.height / 2 };
 };
 
@@ -692,8 +704,9 @@ type SankeyTooltipPayload = { payload: SankeyNode | SankeyLink; name: unknown; v
 /**
  * Returns true if the value is a color that paints something, as opposed to a missing color or `none`.
  * @param value fill or stroke
+ * @ensures result === (typeof value === 'string' && value !== 'none')
  */
-function isPaint(value: unknown): value is string {
+function isPaint(value: unknown): boolean {
   return typeof value === 'string' && value !== 'none';
 }
 
@@ -713,10 +726,10 @@ function getRenderedPaint(props: PaintedProps | undefined, key: 'fill' | 'stroke
   const { style } = props;
   const fromStyle: unknown = style != null && typeof style === 'object' ? Reflect.get(style, key) : undefined;
   if (fromStyle != null) {
-    return isPaint(fromStyle) ? fromStyle : undefined;
+    return isPaint(fromStyle) && typeof fromStyle === 'string' ? fromStyle : undefined;
   }
   const fromAttribute = props[key];
-  return isPaint(fromAttribute) ? fromAttribute : undefined;
+  return isPaint(fromAttribute) && typeof fromAttribute === 'string' ? fromAttribute : undefined;
 }
 
 const getPayloadOfTooltip = (
@@ -1828,7 +1841,7 @@ function SankeyImpl(props: InternalSankeyProps) {
     [onClick],
   );
 
-  if (!isPositiveNumber(width) || !isPositiveNumber(height) || !data || !data.links || !data.nodes) {
+  if (!isPositiveNumber(width) || !isPositiveNumber(height) || typeof width !== 'number' || typeof height !== 'number' || !data || !data.links || !data.nodes) {
     return null;
   }
 

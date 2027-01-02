@@ -278,11 +278,18 @@ function SetRadiusAxisSettings(props: Omit<RadiusAxisSettings, 'type'> & { type:
  * @param cx from chart
  * @param cy from chart
  * @return (x, y)
+ * @requires Number.isFinite(angle)
+ * @ensures center: implies(coordinate === 0 && cx > 0 && cy > 0, result.x === cx && result.y === cy)
  */
 const getTickValueCoord = ({ coordinate }: TickItem, angle: number, cx: number, cy: number): Coordinate => {
   return polarToCartesian(cx, cy, coordinate, angle);
 };
 
+/**
+ * @ensures left: implies(orientation === 'left', result === 'end')
+ * @ensures right: implies(orientation === 'right', result === 'start')
+ * @ensures middle: implies(orientation === 'middle', result === 'middle')
+ */
 const getTickTextAnchor = (orientation: TickOrientation): string => {
   let textAnchor;
 

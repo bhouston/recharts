@@ -345,6 +345,8 @@ const getTickLineCoord = (
  * @param data Data of ticks
  * @param orientation of the axis ticks
  * @return text-anchor
+ * @requires Math.abs(data.coordinate) <= 1000000
+ * @ensures side: result === 'start' || result === 'middle' || result === 'end'
  */
 const getTickTextAnchor = (data: TickItem, orientation: Props['orientation']): TextAnchor => {
   const cos = Math.cos(degreeToRadian(-data.coordinate));

@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { isNan } from './DataUtils';
 
 /*
@@ -23,13 +24,20 @@ const CONVERSION_RATES: Record<SupportedUnits, number> = {
 
 const FIXED_CSS_LENGTH_UNITS: ReadonlyArray<SupportedUnits> = ['cm', 'mm', 'pt', 'pc', 'in', 'Q', 'px'];
 
+/**
+ * @ensures length: implies(unit === 'px' || unit === 'cm' || unit === 'mm' || unit === 'in', result)
+ * @ensures other: implies(unit === '' || unit === 'em', !result)
+ */
 function isSupportedUnit(unit: string): unit is SupportedUnits {
   return FIXED_CSS_LENGTH_UNITS.includes(unit as SupportedUnits);
 }
 
 const STR_NAN = 'NaN';
 
-function convertToPx(value: number, unit: SupportedUnits): number {
+/**
+ * @ensures unknown: Number.isNaN(value) === Number.isNaN(result)
+ */
+function convertToPx(value: float64, unit: SupportedUnits): float64 {
   return value * CONVERSION_RATES[unit];
 }
 

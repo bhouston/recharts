@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { createSelector } from 'reselect';
 import { ReactElement } from 'react';
 import { Series } from 'victory-vendor/d3-shape';
@@ -89,6 +90,9 @@ const selectAngleAxisTicks = (
   return selectPolarAxisTicks(state, 'angleAxis', angleAxisId, false);
 };
 
+/**
+ * @ensures same: Object.is(result.minAngle, radialBarSettings.minAngle) && Object.is(result.minPointSize, radialBarSettings.minPointSize) && Object.is(result.maxBarSize, radialBarSettings.maxBarSize)
+ */
 const pickRadialBarSettings = (
   _state: RechartsRootState,
   _radiusAxisId: AxisId,
@@ -161,6 +165,9 @@ const pickCells = (
   cells: ReadonlyArray<ReactElement> | undefined,
 ) => cells;
 
+/**
+ * @ensures same: Object.is(result, angleAxisId)
+ */
 const pickAngleAxisId = (
   _state: RechartsRootState,
   _radiusAxisId: AxisId,
@@ -169,6 +176,9 @@ const pickAngleAxisId = (
   _cells: ReadonlyArray<ReactElement> | undefined,
 ): AxisId => angleAxisId;
 
+/**
+ * @ensures same: Object.is(result, radiusAxisId)
+ */
 const pickRadiusAxisId = (
   _state: RechartsRootState,
   radiusAxisId: AxisId,
@@ -177,13 +187,16 @@ const pickRadiusAxisId = (
   _cells: ReadonlyArray<ReactElement> | undefined,
 ): AxisId => radiusAxisId;
 
+/**
+ * @ensures same: Object.is(result, radialBarSettings.maxBarSize)
+ */
 export const pickMaxBarSize = (
   _state: RechartsRootState,
   _radiusAxisId: AxisId,
   _angleAxisId: AxisId,
   radialBarSettings: RadialBarSettings,
   _cells: ReadonlyArray<ReactElement> | undefined,
-): number | undefined => radialBarSettings.maxBarSize;
+): float64 | undefined => radialBarSettings.maxBarSize;
 
 const isRadialBar = (item: PolarGraphicalItemSettings): item is RadialBarSettings => item.type === 'radialBar';
 

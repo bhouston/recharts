@@ -13,6 +13,7 @@ import { ChartData, ChartDataState } from '../chartDataSlice';
  *
  * @param state RechartsRootState
  * @returns data defined on the chart root element, such as BarChart or ScatterChart
+ * @ensures indexes: Object.is(result.dataStartIndex, state.chartData.dataStartIndex) && Object.is(result.dataEndIndex, state.chartData.dataEndIndex)
  */
 export const selectChartDataWithIndexes = (state: RechartsRootState): ChartDataState => state.chartData;
 

@@ -1,3 +1,4 @@
+import type { float64, uint32 } from '@verifyscript/core';
 import * as React from 'react';
 import { PureComponent, ReactNode, useCallback, useMemo, useState } from 'react';
 import omit from 'es-toolkit/compat/omit';
@@ -118,11 +119,15 @@ export const treemapPayloadSearcher: TooltipPayloadSearcher = (
   return get(data, activeIndex);
 };
 
+/**
+ * @ensures path: implies(typeof activeTooltipIndexSoFar === 'string', result === activeTooltipIndexSoFar + 'children[' + String(indexInChildrenArr) + ']')
+ */
 export const addToTreemapNodeIndex = (
-  indexInChildrenArr: number,
+  indexInChildrenArr: uint32,
   activeTooltipIndexSoFar: TooltipIndex | undefined = '',
 ): TooltipIndex => {
-  return `${activeTooltipIndexSoFar}children[${indexInChildrenArr}]`;
+  // a template writes null as 'null'
+  return `${activeTooltipIndexSoFar === null ? 'null' : activeTooltipIndexSoFar}children[${indexInChildrenArr}]`;
 };
 
 const options: ChartOptions = {
@@ -135,7 +140,11 @@ const options: ChartOptions = {
 
 const NEST_INDEX_HEIGHT = 30;
 
-const getTreemapRenderHeight = (height: number, type: Props['type']) => {
+/**
+ * @ensures nest: implies(type === 'nest', Object.is(result, height - 30))
+ * @ensures flat: implies(type !== 'nest', Object.is(result, height))
+ */
+const getTreemapRenderHeight = (height: float64, type: Props['type']) => {
   if (type === 'nest') {
     return height - NEST_INDEX_HEIGHT;
   }
@@ -197,14 +206,25 @@ export const computeNode = <DataPointType extends TreemapDataType, DataValueType
   };
 };
 
-const filterRect = (node: TreemapNode): RectanglePosition => ({
+/**
+ * @ensures corner: Object.is(result.x, node.x) && Object.is(result.y, node.y)
+ * @ensures size: Object.is(result.width, node.width) && Object.is(result.height, node.height)
+ */
+const filterRect = (
+  node: RectanglePosition,
+): { readonly x: float64; readonly y: float64; readonly width: float64; readonly height: float64 } => ({
   x: node.x,
   y: node.y,
   width: node.width,
   height: node.height,
 });
 
-const insetRect = (rect: RectanglePosition, nodeInset: number): RectanglePosition => {
+/**
+ * @ensures same: implies(!(nodeInset > 0) || nodeInset === Infinity, Object.is(result.x, rect.x) && Object.is(result.y, rect.y) && Object.is(result.width, rect.width) && Object.is(result.height, rect.height))
+ * @ensures corner: implies(nodeInset > 0 && Number.isFinite(nodeInset), Object.is(result.x, rect.x + Math.min(nodeInset, rect.width / 2, rect.height / 2)) && Object.is(result.y, rect.y + Math.min(nodeInset, rect.width / 2, rect.height / 2)))
+ * @ensures size: implies(nodeInset > 0 && Number.isFinite(nodeInset), Object.is(result.width, Math.max(rect.width - Math.min(nodeInset, rect.width / 2, rect.height / 2) * 2, 0)) && Object.is(result.height, Math.max(rect.height - Math.min(nodeInset, rect.width / 2, rect.height / 2) * 2, 0)))
+ */
+const insetRect = (rect: RectanglePosition, nodeInset: float64): RectanglePosition => {
   if (!Number.isFinite(nodeInset) || nodeInset <= 0) {
     return rect;
   }
@@ -1023,6 +1043,9 @@ function readStringField(entry: object, key: string): string | undefined {
 
 /**
  * Top-level tile index this node belongs to. Nested nodes inherit that branch, the same way `renderNode` does.
+ * @ensures root: implies(depth < 1, result === undefined)
+ * @ensures top: implies(depth === 1 && (tooltipIndex == null || tooltipIndex === ''), Object.is(result, index))
+ * @ensures unknown: implies(depth > 1 && (tooltipIndex == null || tooltipIndex === ''), result === undefined)
  */
 function getBranchIndex(tooltipIndex: TooltipIndex, depth: number, index: number): number | undefined {
   if (depth < 1) {
@@ -1671,7 +1694,7 @@ function TreemapDispatchInject(
   const dispatch = useAppDispatch();
   const width = useChartWidth();
   const height = useChartHeight();
-  if (!isPositiveNumber(width) || !isPositiveNumber(height)) {
+  if (!isPositiveNumber(width) || !isPositiveNumber(height) || typeof width !== 'number' || typeof height !== 'number') {
     return null;
   }
   const { id: externalId } = props;

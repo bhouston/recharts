@@ -398,7 +398,7 @@ const combineTicksOfTooltipAxis = (
           return null;
         }
         return {
-          coordinate: scaled + offset,
+          coordinate: (scaled as number) + offset,
           value: entry,
           index,
           offset,
@@ -416,7 +416,7 @@ const combineTicksOfTooltipAxis = (
         return null;
       }
       return {
-        coordinate: scaled + offset,
+        coordinate: (scaled as number) + offset,
         // @ts-expect-error can't use Date as an index
         value: duplicateDomain ? duplicateDomain[entry] : entry,
         index,
@@ -454,8 +454,14 @@ const selectTooltipEventType: (state: RechartsRootState) => TooltipEventType | u
     combineTooltipEventType(settings.shared, defaultTooltipEventType, validateTooltipEventType),
 );
 
+/**
+ * @ensures result === state.tooltip.settings.trigger
+ */
 const selectTooltipTrigger = (state: RechartsRootState) => state.tooltip.settings.trigger;
 
+/**
+ * @ensures same: result === state.tooltip.settings.defaultIndex
+ */
 const selectDefaultIndex: (state: RechartsRootState) => TooltipIndex | undefined = state =>
   state.tooltip.settings.defaultIndex;
 

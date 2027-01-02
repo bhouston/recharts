@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { CSSProperties } from 'react';
 import { clsx } from '../clsx';
 import { isNumber } from '../DataUtils';
@@ -20,13 +21,13 @@ export function getTooltipCSSClassName({
 }): string {
   return clsx(CSS_CLASS_PREFIX, {
     [`${CSS_CLASS_PREFIX}-right`]:
-      isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX >= coordinate.x,
+      isNumber(translateX) && coordinate && isNumber(coordinate.x) && (translateX as number) >= (coordinate.x as number),
     [`${CSS_CLASS_PREFIX}-left`]:
-      isNumber(translateX) && coordinate && isNumber(coordinate.x) && translateX < coordinate.x,
+      isNumber(translateX) && coordinate && isNumber(coordinate.x) && (translateX as number) < (coordinate.x as number),
     [`${CSS_CLASS_PREFIX}-bottom`]:
-      isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY >= coordinate.y,
+      isNumber(translateY) && coordinate && isNumber(coordinate.y) && (translateY as number) >= (coordinate.y as number),
     [`${CSS_CLASS_PREFIX}-top`]:
-      isNumber(translateY) && coordinate && isNumber(coordinate.y) && translateY < coordinate.y,
+      isNumber(translateY) && coordinate && isNumber(coordinate.y) && (translateY as number) < (coordinate.y as number),
   });
 }
 
@@ -41,13 +42,16 @@ export function getTooltipCSSClassName({
  * For example, the tooltip keeps its last coordinate after the mouse leaves the chart.
  * If the chart then gets smaller, that coordinate can be after the new end of the viewBox.
  * Without the end edge, the hidden tooltip stays there and makes the page scroll.
+ * @ensures start: !(result < viewBoxStart)
+ * @ensures inside: implies(viewBoxDimension !== undefined && viewBoxStart <= translate && translate <= viewBoxStart + viewBoxDimension - tooltipDimension, result === translate)
+ * @ensures free: implies(viewBoxDimension === undefined || tooltipDimension > viewBoxDimension, Object.is(result, Math.max(translate, viewBoxStart)))
  */
 function clampToViewBox(
-  translate: number,
-  viewBoxStart: number,
-  viewBoxDimension: number | undefined,
-  tooltipDimension: number,
-): number {
+  translate: float64,
+  viewBoxStart: float64,
+  viewBoxDimension: float64 | undefined,
+  tooltipDimension: float64,
+): float64 {
   if (viewBoxDimension != null && tooltipDimension <= viewBoxDimension) {
     const maxTranslate = viewBoxStart + viewBoxDimension - tooltipDimension;
     return Math.max(Math.min(translate, maxTranslate), viewBoxStart);
@@ -77,7 +81,7 @@ export function getTooltipTranslateXY({
   viewBoxDimension: number | undefined;
 }): number {
   if (position && isNumber(position[key])) {
-    return position[key];
+    return position[key] as number;
   }
 
   const negative = coordinate[key] - tooltipDimension - (offset > 0 ? offset : 0);

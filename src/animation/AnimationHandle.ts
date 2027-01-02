@@ -1,4 +1,5 @@
 /* eslint-disable max-classes-per-file */
+import type { float64 } from '@verifyscript/core';
 import { interpolate } from '../util/DataUtils';
 import { EasingFunction, NamedBezier } from './easing';
 
@@ -11,7 +12,12 @@ export type AnimationState = typeof INIT | typeof PENDING | typeof ACTIVE | type
 
 type AnimationStateCallback = () => void;
 
-function duration(time: number): number {
+/**
+ * @ensures positive: implies(time >= 0, result === time)
+ * @ensures negative: implies(time < 0, result === 0)
+ * @ensures unknown: Number.isNaN(result) === Number.isNaN(time)
+ */
+function duration(time: float64): float64 {
   return Math.max(0, time);
 }
 
@@ -19,29 +25,31 @@ abstract class RechartsAnimation<T, E> {
   /**
    * Returns the absolute time after the animationBegin delay has been completed,
    * and when the animationDuration started ticking.
+   * @ensures unset: (result === undefined) === (this.animationStartedTime === undefined)
    */
-  public getAnimationStartedTime(): number | undefined {
+  public getAnimationStartedTime(): float64 | undefined {
     return this.animationStartedTime;
   }
 
   /**
    * Returns the absolute time of when the animation began - now it will wait for {animationBegin} ms before the transition starts
+   * @ensures unset: (result === undefined) === (this.beginStartedTime === undefined)
    */
-  public getBeginStartedTime(): number | undefined {
+  public getBeginStartedTime(): float64 | undefined {
     return this.beginStartedTime;
   }
 
   private readonly onAnimationEnd: undefined | AnimationStateCallback;
 
-  private progress: number;
+  private progress: float64;
 
-  private animationStartedTime: number | undefined;
+  private animationStartedTime: float64 | undefined;
 
-  private beginStartedTime: number | undefined;
+  private beginStartedTime: float64 | undefined;
 
-  protected readonly animationDuration: number;
+  protected readonly animationDuration: float64;
 
-  private readonly animationBegin: number;
+  private readonly animationBegin: float64;
 
   private readonly from: T;
 
@@ -55,8 +63,8 @@ abstract class RechartsAnimation<T, E> {
     animationId: string;
     onAnimationStart: undefined | AnimationStateCallback;
     onAnimationEnd: undefined | AnimationStateCallback;
-    animationDuration: number;
-    animationBegin: number;
+    animationDuration: float64;
+    animationBegin: float64;
     from: T;
     to: T;
     easing: E;
@@ -97,8 +105,9 @@ abstract class RechartsAnimation<T, E> {
   /**
    * Returns the configuration - the duration of the transition.
    * Does not change in time, does not change when state changes, this is a static value.
+   * @ensures Object.is(result, this.animationDuration)
    */
-  public getAnimationDuration(): number {
+  public getAnimationDuration(): float64 {
     return this.animationDuration;
   }
 
@@ -147,7 +156,12 @@ abstract class RechartsAnimation<T, E> {
     return 0;
   }
 
-  private setProgress(newProgress: number) {
+  /**
+   * @ensures inside: implies(0 <= newProgress && newProgress <= 1, this.progress === newProgress)
+   * @ensures below: implies(newProgress < 0, this.progress === 0)
+   * @ensures above: implies(newProgress > 1, this.progress === 1)
+   */
+  private setProgress(newProgress: float64) {
     this.progress = Math.min(1, Math.max(0, newProgress));
   }
 
@@ -165,8 +179,9 @@ abstract class RechartsAnimation<T, E> {
    *
    * The progress is linear with time.
    * If you wish for easing, use `getInterpolated()` instead.
+   * @ensures Object.is(result, this.progress)
    */
-  public getProgress(): number {
+  public getProgress(): float64 {
     return this.progress;
   }
 
@@ -204,6 +219,7 @@ abstract class RechartsAnimation<T, E> {
 
   /**
    * Unique identifier of an animation
+   * @ensures result === this.animationId
    */
   public getAnimationId(): string {
     return this.animationId;
@@ -212,8 +228,9 @@ abstract class RechartsAnimation<T, E> {
   /**
    * Returns the configuration - the duration of delay in between animation initialization, and transition.
    * Does not change in time, does not change when state changes, this is a static value.
+   * @ensures Object.is(result, this.animationBegin)
    */
-  getAnimationBegin(): number {
+  getAnimationBegin(): float64 {
     return this.animationBegin;
   }
 

@@ -26,11 +26,11 @@ export const combineCheckedDomain = (
           if (!isWellBehavedNumber(value)) {
             continue;
           }
-          if (min === undefined || value < min) {
-            min = value;
+          if (min === undefined || (value as number) < min) {
+            min = value as number;
           }
-          if (max === undefined || value > max) {
-            max = value;
+          if (max === undefined || (value as number) > max) {
+            max = value as number;
           }
         }
         if (min !== undefined && max !== undefined) {

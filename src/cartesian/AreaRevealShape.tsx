@@ -26,11 +26,11 @@ function HorizontalClipRect({ alpha, baseLine, points, strokeWidth }: ClipRectPr
   if (!isWellBehavedNumber(startX) || !isWellBehavedNumber(endX)) {
     return null;
   }
-  const width = alpha * Math.abs(startX - endX);
+  const width = alpha * Math.abs((startX as number) - (endX as number));
   let maxY = Math.max(...points.map(entry => entry.y || 0));
 
   if (isNumber(baseLine)) {
-    maxY = Math.max(baseLine, maxY);
+    maxY = Math.max(baseLine as number, maxY);
   } else if (baseLine && Array.isArray(baseLine) && baseLine.length) {
     maxY = Math.max(...baseLine.map(entry => entry.y || 0), maxY);
   }
@@ -38,7 +38,7 @@ function HorizontalClipRect({ alpha, baseLine, points, strokeWidth }: ClipRectPr
   if (isNumber(maxY)) {
     return (
       <rect
-        x={startX < endX ? startX : startX - width}
+        x={(startX as number) < (endX as number) ? startX as number : (startX as number) - width}
         y={0}
         width={width}
         height={Math.floor(maxY + (strokeWidth ? parseInt(`${strokeWidth}`, 10) : 1))}
@@ -55,11 +55,11 @@ function VerticalClipRect({ alpha, baseLine, points, strokeWidth }: ClipRectProp
   if (!isWellBehavedNumber(startY) || !isWellBehavedNumber(endY)) {
     return null;
   }
-  const height = alpha * Math.abs(startY - endY);
+  const height = alpha * Math.abs((startY as number) - (endY as number));
   let maxX = Math.max(...points.map(entry => entry.x || 0));
 
   if (isNumber(baseLine)) {
-    maxX = Math.max(baseLine, maxX);
+    maxX = Math.max(baseLine as number, maxX);
   } else if (baseLine && Array.isArray(baseLine) && baseLine.length) {
     maxX = Math.max(...baseLine.map(entry => entry.x || 0), maxX);
   }
@@ -68,7 +68,7 @@ function VerticalClipRect({ alpha, baseLine, points, strokeWidth }: ClipRectProp
     return (
       <rect
         x={0}
-        y={startY < endY ? startY : startY - height}
+        y={(startY as number) < (endY as number) ? startY as number : (startY as number) - height}
         width={maxX + (strokeWidth ? parseInt(`${strokeWidth}`, 10) : 1)}
         height={Math.floor(height)}
       />

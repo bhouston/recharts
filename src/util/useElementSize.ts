@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import throttle from 'es-toolkit/compat/throttle';
 import { Size } from './types';
@@ -12,11 +13,15 @@ import { Size } from './types';
  */
 export type MeasuredBox = 'content-box' | 'border-box';
 
+/** @ensures !Number.isNaN(result) */
 function parsePixels(value: string): number {
   const parsed = parseFloat(value);
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+/**
+ * @ensures result === value.endsWith('px')
+ */
 function isPixels(value: string): boolean {
   return value.endsWith('px');
 }
@@ -140,7 +145,13 @@ export type UseElementSizeOptions = {
  */
 export type SetMeasuredElement = (node: HTMLElement | null) => void;
 
-function hasSignificantChange(previous: Size, next: Size, threshold: number): boolean {
+/**
+ * @ensures width: implies(Math.abs(previous.width - next.width) > threshold, result)
+ * @ensures height: implies(Math.abs(previous.height - next.height) > threshold, result)
+ * @ensures same: implies(threshold >= 0 && previous.width === next.width && previous.height === next.height, !result)
+ * @ensures only: implies(result, Math.abs(previous.width - next.width) > threshold || Math.abs(previous.height - next.height) > threshold)
+ */
+function hasSignificantChange(previous: Size, next: Size, threshold: float64): boolean {
   return Math.abs(previous.width - next.width) > threshold || Math.abs(previous.height - next.height) > threshold;
 }
 

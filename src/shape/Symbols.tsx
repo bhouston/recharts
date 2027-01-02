@@ -45,6 +45,10 @@ const getSymbolFactory = (type: SymbolType) => {
   return symbolFactories[name] || symbolCircle;
 };
 
+/**
+ * @ensures area: implies(sizeType === 'area', Object.is(result, size))
+ * @ensures square: implies(sizeType !== 'area' && type === 'square', Object.is(result, size * size))
+ */
 const calculateAreaSize = (size: number, sizeType: SizeType, type: SymbolType) => {
   if (sizeType === 'area') {
     return size;

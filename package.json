@@ -1,6 +1,6 @@
 {
   "name": "recharts",
-  "version": "3.11.2",
+  "version": "3.11.3",
   "description": "React charts",
   "main": "lib/index.js",
   "module": "es6/index.js",
@@ -71,7 +71,8 @@
     "test-vr:ui": "docker compose run -p 8080:8080 -p 3100:3100 --rm test-vr sh -c 'npx vite --config test-vr/vite.config.ts --host 0.0.0.0 --port 3100 --strictPort & exec playwright-test --ui --ui-host=0.0.0.0 --ui-port=8080'",
     "test-vr:report": "npx playwright show-report test-vr/playwright-report",
     "bundlewatch": "bundlewatch --config .bundlewatch.config.json",
-    "lgtm": "npm run build && npm run lint && npm run test && npm run check-types"
+    "lgtm": "npm run build && npm run lint && npm run test && npm run check-types",
+    "verify": "vsc"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
@@ -128,6 +129,7 @@
     "@eslint/js": "^9.35.0",
     "@flakiness/playwright": "^2.0.0",
     "@playwright/test": "1.65.1",
+    "@verifyscript/core": "0.0.27",
     "@recharts/devtools": "^0.0.20",
     "@reduxjs/toolkit": "^1.9.7",
     "@rollup/plugin-babel": "^7.1.0",
@@ -209,7 +211,8 @@
     "vitest-axe": "^0.1.0",
     "webpack": "^5.93.0",
     "webpack-bundle-analyzer": "^5.3.0",
-    "webpack-cli": "^7.0.3"
+    "webpack-cli": "^7.0.3",
+    "verifyscript": "0.0.27"
   },
   "engines": {
     "node": ">=18"

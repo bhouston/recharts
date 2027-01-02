@@ -379,11 +379,19 @@ function getTextOfTick(props: TextOfTickProps): number | string {
   return typeof tickFormatter === 'function' ? tickFormatter(text, index) : text;
 }
 
+/**
+ * @requires valueRange.length > 0
+ * @ensures inside: 0 <= result && result < valueRange.length
+ */
 function getIndexInRange(valueRange: number[], x: number) {
   const len = valueRange.length;
   let start = 0;
   let end = len - 1;
 
+  /**
+   * @invariant 0 <= start && start <= end && end < len
+   * @decreases end - start
+   */
   while (end - start > 1) {
     const middle = Math.floor((start + end) / 2);
     const middleValue = valueRange[middle];

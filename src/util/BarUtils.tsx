@@ -45,10 +45,10 @@ export type MinPointSize = number | ((value: number | undefined | null, index: n
 export const minPointSizeCallback =
   (minPointSize: MinPointSize, defaultValue = 0) =>
   (value: unknown, index: number): number => {
-    if (isNumber(minPointSize)) return minPointSize;
+    if (isNumber(minPointSize)) return minPointSize as number;
     const isValueNumberOrNil = isNumber(value) || isNullish(value);
     if (isValueNumberOrNil) {
-      return minPointSize(value, index);
+      return (minPointSize as Exclude<MinPointSize, number>)(value as number | null | undefined, index);
     }
 
     invariant(

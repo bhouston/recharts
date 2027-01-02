@@ -187,7 +187,7 @@ const useCoordinate = (
     return null;
   }
 
-  const result: Coordinate = { x: cx, y: cy };
+  const result: Coordinate = { x: cx as number, y: (cy as number) };
 
   if (ifOverflow === 'discard' && !scales.isInRange(result)) {
     return null;

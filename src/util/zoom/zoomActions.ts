@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { AxisViewport, clampViewport, getViewportWidth, panViewport, zoomViewportAround } from './viewport';
 
 /**
@@ -11,14 +12,15 @@ import { AxisViewport, clampViewport, getViewportWidth, panViewport, zoomViewpor
 
 export type ZoomLimits = {
   /** Furthest zoom-out (1 = full data). */
-  minZoom: number;
+  minZoom: float64;
   /** Deepest zoom-in. */
-  maxZoom: number;
+  maxZoom: float64;
 };
 
 /**
  * Zooms one axis by `factor` (>1 in, <1 out) keeping the point at `plotFocus` visually fixed.
  * The factor is clamped so the resulting width stays within the `[1/maxZoom, 1/minZoom]` bounds.
+ * @ensures inside: implies(!Object.is(result.startRatio, current.startRatio) || !Object.is(result.endRatio, current.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function zoomDimension(
   current: AxisViewport,
@@ -38,9 +40,15 @@ export function zoomDimension(
 /**
  * Pans one axis by `deltaPlotFraction`, a fraction of the *visible* window
  * (e.g. dragging by half the plot width is `0.5`). Positive moves towards the end of the axis.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ * @ensures full: implies(!Number.isNaN(deltaPlotFraction) && current.startRatio === 0 && current.endRatio === 1, result.startRatio === 0 && result.endRatio === 1)
  */
-export function panDimension(current: AxisViewport, deltaPlotFraction: number): AxisViewport {
-  return panViewport(current, deltaPlotFraction * getViewportWidth(current));
+export function panDimension(
+  current: AxisViewport,
+  deltaPlotFraction: float64,
+): { readonly startRatio: float64; readonly endRatio: float64 } {
+  const moved = panViewport(current, deltaPlotFraction * getViewportWidth(current));
+  return { startRatio: moved.startRatio, endRatio: moved.endRatio };
 }
 
 /**
@@ -48,6 +56,7 @@ export function panDimension(current: AxisViewport, deltaPlotFraction: number): 
  * only as needed to stay inside `[0, 1]`). Use it on viewports that arrive from outside the
  * gesture maths - initial / controlled values, direct window edits - so they obey the same
  * `minZoom`/`maxZoom` as every gesture.
+ * @ensures inside: implies(!Object.is(result.startRatio, current.startRatio) || !Object.is(result.endRatio, current.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function clampDimensionToLimits(current: AxisViewport, limits: ZoomLimits): AxisViewport {
   const width = getViewportWidth(current);
@@ -65,6 +74,7 @@ export function clampDimensionToLimits(current: AxisViewport, limits: ZoomLimits
  * Same clamp, but anchored: whichever edge moved least compared to `previous` stays fixed and only
  * the other edge gives. This is what window editors (brush travellers, minimap resize handles)
  * want - the handle being dragged hits the limit while the opposite edge does not jump around.
+ * @ensures inside: implies(!Object.is(result.startRatio, next.startRatio) || !Object.is(result.endRatio, next.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function clampDimensionToLimitsAnchored(
   next: AxisViewport,
@@ -89,6 +99,7 @@ export function clampDimensionToLimitsAnchored(
 /**
  * The most zoomed-out viewport the limits allow: the full axis, or a centered `1/minZoom` window
  * when `minZoom > 1`. This is what "reset" and an un-zoomed mount must land on.
+ * @ensures inside: !(result.startRatio < 0) && !(result.endRatio > 1)
  */
 export function resetDimensionWithLimits(limits: ZoomLimits): AxisViewport {
   return clampDimensionToLimits({ startRatio: 0, endRatio: 1 }, limits);
@@ -97,13 +108,14 @@ export function resetDimensionWithLimits(limits: ZoomLimits): AxisViewport {
 /**
  * Zooms one axis into the sub-window between two fractions of the current visible window
  * (drag-to-zoom selection). Order-independent; respects `maxZoom`.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
  */
 export function selectDimension(
   current: AxisViewport,
-  fromPlotFraction: number,
-  toPlotFraction: number,
+  fromPlotFraction: float64,
+  toPlotFraction: float64,
   limits: ZoomLimits,
-): AxisViewport {
+): { readonly startRatio: float64; readonly endRatio: float64 } {
   const width = getViewportWidth(current);
   const lo = Math.min(fromPlotFraction, toPlotFraction);
   const hi = Math.max(fromPlotFraction, toPlotFraction);
@@ -117,5 +129,6 @@ export function selectDimension(
     end = mid + minWidth / 2;
   }
 
-  return clampViewport({ startRatio: start, endRatio: end });
+  const selected = clampViewport({ startRatio: start, endRatio: end });
+  return { startRatio: selected.startRatio, endRatio: selected.endRatio };
 }

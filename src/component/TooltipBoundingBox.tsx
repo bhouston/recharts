@@ -57,6 +57,7 @@ function resolveTransitionProperty(args: {
  *
  * @param box the last measured bounding box of the wrapper
  * @returns true if the box has both width and height
+ * @ensures size: result === (box !== null && box.width > 0 && box.height > 0)
  */
 function hasSize(box: Size | null): box is Size {
   return box != null && box.width > 0 && box.height > 0;

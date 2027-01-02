@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 /**
  * Zoom viewport math.
  *
@@ -25,8 +26,8 @@
  * scales because it is expressed relative to the axis itself.
  */
 export type AxisViewport = {
-  startRatio: number;
-  endRatio: number;
+  startRatio: float64;
+  endRatio: float64;
 };
 
 /**
@@ -45,6 +46,7 @@ export const MIN_VIEWPORT_WIDTH = 1e-4;
  * Whether a pixel range runs from a high to a low coordinate - i.e. the axis' domain minimum sits at
  * the far (bottom / right) edge. True for a value y axis (values grow upward), false for a normal x
  * axis or a vertical-layout category y. Used to orient zoom/pan gestures and scrollbars per layout.
+ * @ensures result === (range !== undefined && range[0] > range[1])
  */
 export function isRangeFlipped(range: readonly [number, number] | undefined): boolean {
   if (range == null) {
@@ -58,8 +60,12 @@ const EPSILON = 1e-9;
 
 /**
  * Clamps a single ratio into the `[0, 1]` range. `NaN` collapses to `0`.
+ * @ensures range: 0 <= result && result <= 1
+ * @ensures inside: implies(0 <= ratio && ratio <= 1, result === ratio)
+ * @ensures below: implies(!(ratio > 0), result === 0)
+ * @ensures above: implies(ratio > 1, result === 1)
  */
-export function clampRatio(ratio: number): number {
+export function clampRatio(ratio: float64): float64 {
   if (Number.isNaN(ratio)) {
     return 0;
   }
@@ -75,14 +81,19 @@ export function clampRatio(ratio: number): number {
 /**
  * The visible fraction of the axis, i.e. `endRatio - startRatio`.
  * A width of `1` means the whole axis is visible; smaller values mean a deeper zoom.
+ * @ensures width: Object.is(result, viewport.endRatio - viewport.startRatio)
+ * @ensures valid: implies(0 <= viewport.startRatio && viewport.startRatio <= viewport.endRatio && viewport.endRatio <= 1, 0 <= result && result <= 1)
  */
-export function getViewportWidth(viewport: AxisViewport): number {
+export function getViewportWidth(viewport: AxisViewport): float64 {
   return viewport.endRatio - viewport.startRatio;
 }
 
 /**
  * Returns `true` when the viewport covers (approximately) the whole axis,
  * i.e. when the axis is not zoomed at all.
+ * @ensures full: implies(viewport.startRatio === 0 && viewport.endRatio === 1, result)
+ * @ensures near: implies(result, viewport.startRatio <= 1e-9 && viewport.endRatio >= 0.999)
+ * @ensures zoomed: implies(viewport.startRatio >= 0.001 || viewport.endRatio <= 0.999, !result)
  */
 export function isFullViewport(viewport: AxisViewport): boolean {
   return viewport.startRatio <= EPSILON && viewport.endRatio >= 1 - EPSILON;
@@ -91,6 +102,8 @@ export function isFullViewport(viewport: AxisViewport): boolean {
 /**
  * Returns `true` when two viewports are equal within a small tolerance. Used to break controlled
  * vs internal-state update loops where floating-point drift would otherwise make them differ.
+ * @ensures same: implies(Number.isFinite(a.startRatio) && Number.isFinite(a.endRatio) && a.startRatio === b.startRatio && a.endRatio === b.endRatio, result)
+ * @ensures near: implies(result, Math.abs(a.startRatio - b.startRatio) < 1e-6 && Math.abs(a.endRatio - b.endRatio) < 1e-6)
  */
 export function viewportsEqual(a: AxisViewport, b: AxisViewport): boolean {
   return Math.abs(a.startRatio - b.startRatio) < 1e-6 && Math.abs(a.endRatio - b.endRatio) < 1e-6;
@@ -104,13 +117,17 @@ export function viewportsEqual(a: AxisViewport, b: AxisViewport): boolean {
  *
  * Every public helper and every reducer runs its result through this function so the rest
  * of the codebase can assume a viewport is always well-formed.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ * @ensures full: implies(viewport.startRatio === 0 && viewport.endRatio === 1, result.startRatio === 0 && result.endRatio === 1)
  */
-export function clampViewport(viewport: AxisViewport): AxisViewport {
+export function clampViewport(viewport: AxisViewport): { readonly startRatio: float64; readonly endRatio: float64 } {
   let start = clampRatio(viewport.startRatio);
   let end = clampRatio(viewport.endRatio);
 
   if (end < start) {
-    [start, end] = [end, start];
+    const lower = end;
+    end = start;
+    start = lower;
   }
 
   if (end - start < MIN_VIEWPORT_WIDTH) {
@@ -132,12 +149,18 @@ export function clampViewport(viewport: AxisViewport): AxisViewport {
  *
  * @param viewport   the current viewport (assumed valid)
  * @param deltaRatio how far to slide, in axis fractions. Positive moves towards the end.
+ * @ensures inside: 0 <= result.startRatio && result.endRatio <= 1
+ * @ensures full: implies(!Number.isNaN(deltaRatio) && viewport.startRatio === 0 && viewport.endRatio === 1, result.startRatio === 0 && result.endRatio === 1)
  */
-export function panViewport(viewport: AxisViewport, deltaRatio: number): AxisViewport {
+export function panViewport(
+  viewport: AxisViewport,
+  deltaRatio: float64,
+): { readonly startRatio: float64; readonly endRatio: float64 } {
   const width = getViewportWidth(viewport);
   const maxStart = Math.max(0, 1 - width);
   const start = Math.max(0, Math.min(maxStart, viewport.startRatio + deltaRatio));
-  return clampViewport({ startRatio: start, endRatio: start + width });
+  const moved = clampViewport({ startRatio: start, endRatio: start + width });
+  return { startRatio: moved.startRatio, endRatio: moved.endRatio };
 }
 
 /**
@@ -149,6 +172,8 @@ export function panViewport(viewport: AxisViewport, deltaRatio: number): AxisVie
  *
  * The result is clamped so the width never drops below {@link MIN_VIEWPORT_WIDTH} nor grows
  * past the full axis, and so the window stays inside `[0, 1]`.
+ * @ensures invalid: implies(!(factor > 0 && Number.isFinite(factor)), Object.is(result.startRatio, viewport.startRatio) && Object.is(result.endRatio, viewport.endRatio))
+ * @ensures inside: implies(!Object.is(result.startRatio, viewport.startRatio) || !Object.is(result.endRatio, viewport.endRatio), !(result.startRatio < 0) && !(result.endRatio > 1))
  */
 export function zoomViewportAround(viewport: AxisViewport, factor: number, focusRatio: number): AxisViewport {
   if (!Number.isFinite(factor) || factor <= 0) {
@@ -183,6 +208,7 @@ export function zoomViewportAround(viewport: AxisViewport, factor: number, focus
  * @param range    the un-zoomed axis range `[a, b]` (a maps to the domain start, b to the domain end)
  * @param viewport the visible window
  * @returns the stretched range to feed the scale
+ * @ensures full: implies(viewport.startRatio === 0 && viewport.endRatio === 1, Object.is(result[0], range[0]) && Object.is(result[1], range[1]))
  */
 export function applyViewportToRange(range: readonly [number, number], viewport: AxisViewport): [number, number] {
   const width = getViewportWidth(viewport);

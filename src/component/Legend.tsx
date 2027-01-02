@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import { CSSProperties, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -28,6 +29,9 @@ import { RechartsRootState } from '../state/store';
 import { RechartsTheme } from '../theme/RechartsTheme';
 import { useBackwardsCompatibleTheme } from '../theme/useBackwardsCompatibleTheme';
 
+/**
+ * @ensures result === entry.value
+ */
 function defaultUniqBy(entry: LegendPayload) {
   return entry.value;
 }
@@ -64,6 +68,10 @@ type PositionInput = {
   verticalAlign?: Props['verticalAlign'];
 };
 
+/**
+ * @ensures side: (result === 'vertical') === (position === 'left' || position === 'right' || position === 'insideLeft' || position === 'insideRight')
+ * @ensures other: result === 'vertical' || result === 'horizontal'
+ */
 function getLayoutForPosition(position: CartesianPosition | undefined): CartesianLayout {
   if (position === 'left' || position === 'right' || position === 'insideLeft' || position === 'insideRight') {
     return 'vertical';
@@ -80,6 +88,11 @@ function selectPositionViewBox(state: RechartsRootState, position: CartesianPosi
   return isOutsidePosition(position) ? selectLegendArea(state) : selectChartViewBox(state);
 }
 
+/**
+ * @ensures oneSide: result.top === undefined || result.left === undefined
+ * @ensures vertical: (result.top !== undefined) === (position === 'top' || position === 'bottom')
+ * @ensures horizontal: (result.left !== undefined) === (position === 'left' || position === 'right')
+ */
 function getOutsidePositionOffset(
   position: CartesianPosition | undefined,
   offset: number,
@@ -262,11 +275,17 @@ function LegendSizeDispatcher({ width, height }: Size): null {
   return null;
 }
 
+/**
+ * @ensures none: implies(layout === undefined, result === null)
+ * @ensures vertical: implies(layout === 'vertical' && height === undefined, result === null)
+ * @ensures height: implies(layout === 'vertical' && height !== undefined, result !== null && Object.is(result.height, height))
+ * @ensures width: implies(layout === 'horizontal' && width === undefined, result !== null && Object.is(result.width, maxWidth))
+ */
 function getWidthOrHeight(
   layout: CartesianLayout | undefined,
   height: number | string | undefined,
   width: number | string | undefined,
-  maxWidth: number,
+  maxWidth: float64,
 ): null | { height?: number | string; width?: number | string } {
   if (layout === 'vertical' && height != null) {
     return {

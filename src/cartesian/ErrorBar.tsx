@@ -185,7 +185,7 @@ function ErrorBarImpl(props: ErrorBarInternalProps) {
       // error bar for horizontal charts, the y is fixed, x is a range value
       const { scale } = xAxis;
 
-      const yMid = y + offset;
+      const yMid = (y as number) + offset;
       const yMin = yMid + width;
       const yMax = yMid - width;
 
@@ -194,17 +194,17 @@ function ErrorBarImpl(props: ErrorBarInternalProps) {
 
       if (isWellBehavedNumber(xMin) && isWellBehavedNumber(xMax)) {
         // the right line of |--|
-        lineCoordinates.push({ x1: xMax, y1: yMin, x2: xMax, y2: yMax });
+        lineCoordinates.push({ x1: xMax as number, y1: yMin, x2: xMax as number, y2: yMax });
         // the middle line of |--|
-        lineCoordinates.push({ x1: xMin, y1: yMid, x2: xMax, y2: yMid });
+        lineCoordinates.push({ x1: xMin as number, y1: yMid, x2: xMax as number, y2: yMid });
         // the left line of |--|
-        lineCoordinates.push({ x1: xMin, y1: yMin, x2: xMin, y2: yMax });
+        lineCoordinates.push({ x1: xMin as number, y1: yMin, x2: xMin as number, y2: yMax });
       }
     } else if (direction === 'y') {
       // error bar for horizontal charts, the x is fixed, y is a range value
       const { scale } = yAxis;
 
-      const xMid = x + offset;
+      const xMid = (x as number) + offset;
       const xMin = xMid - width;
       const xMax = xMid + width;
 
@@ -213,11 +213,11 @@ function ErrorBarImpl(props: ErrorBarInternalProps) {
 
       if (isWellBehavedNumber(yMin) && isWellBehavedNumber(yMax)) {
         // the top line
-        lineCoordinates.push({ x1: xMin, y1: yMax, x2: xMax, y2: yMax });
+        lineCoordinates.push({ x1: xMin, y1: yMax as number, x2: xMax, y2: (yMax as number) });
         // the middle line
-        lineCoordinates.push({ x1: xMid, y1: yMin, x2: xMid, y2: yMax });
+        lineCoordinates.push({ x1: xMid, y1: yMin as number, x2: xMid, y2: (yMax as number) });
         // the bottom line
-        lineCoordinates.push({ x1: xMin, y1: yMin, x2: xMax, y2: yMin });
+        lineCoordinates.push({ x1: xMin, y1: yMin as number, x2: xMax, y2: (yMin as number) });
       }
     }
 
@@ -227,7 +227,7 @@ function ErrorBarImpl(props: ErrorBarInternalProps) {
 
     const scaleDirection: string = direction === 'x' ? 'scaleX' : 'scaleY';
 
-    const transformOrigin = `${x + offset}px ${y + offset}px`;
+    const transformOrigin = `${(x as number) + offset}px ${(y as number) + offset}px`;
 
     return (
       <Layer className="recharts-errorBar" key={`bar-${x}-${y}-${value}-${dataIndex}`} {...svgProps}>

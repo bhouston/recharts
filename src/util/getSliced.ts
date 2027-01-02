@@ -1,3 +1,6 @@
+/**
+ * @ensures shorter: implies(Array.isArray(arr), result.length <= arr.length)
+ */
 export function getSliced<T>(arr: ReadonlyArray<T>, startIndex: number, endIndex: number): ReadonlyArray<T> {
   if (!Array.isArray(arr)) {
     return arr;

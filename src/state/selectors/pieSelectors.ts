@@ -14,6 +14,9 @@ import { selectUnfilteredPolarItems } from './polarSelectors';
 import { PieSettings } from '../types/PieSettings';
 import { GraphicalItemId } from '../graphicalItemsSlice';
 
+/**
+ * @ensures result === id
+ */
 const pickId = (_state: RechartsRootState, id: GraphicalItemId): GraphicalItemId => id;
 
 const selectSynchronisedPieSettings: (state: RechartsRootState, id: GraphicalItemId) => PieSettings | undefined =

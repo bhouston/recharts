@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import {
   AnimationEvent,
   AriaAttributes,
@@ -143,8 +144,8 @@ export type AllowInDimension = {
  * @public
  */
 export interface Coordinate {
-  x: number;
-  y: number;
+  x: float64;
+  y: float64;
 }
 
 export interface NullableCoordinate {
@@ -695,13 +696,13 @@ export type OffsetHorizontal = {
  * If you are looking for this information, instead import `ChartOffset` or `PlotArea` from `recharts`.
  */
 export type ChartOffsetInternal = {
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-  width: number;
-  height: number;
-  brushBottom: number;
+  top: float64;
+  bottom: float64;
+  left: float64;
+  right: float64;
+  width: float64;
+  height: float64;
+  brushBottom: float64;
 };
 
 /**
@@ -1193,16 +1194,18 @@ const getEventHandlerOfChild =
     return null;
   };
 
+type ChildEventHandlers = Record<`on${string}` | `dangerously${string}`, (e: Event) => void>;
+
 export const adaptEventsOfChild = (
   props: RecordString<any>,
   data: any,
   index: number,
-): RecordString<(e?: Event) => any> | null => {
+): ChildEventHandlers | null => {
   if (props === null || (typeof props !== 'object' && typeof props !== 'function')) {
     return null;
   }
 
-  let out: RecordString<(e: Event) => void> | null = null;
+  let out: ChildEventHandlers | null = null;
 
   Object.keys(props).forEach((key: string) => {
     const item = (props as any)[key];
@@ -1239,11 +1242,11 @@ export type TooltipEventType = 'axis' | 'item';
 export interface SankeyNode {
   // node attributes
   dx: number;
-  dy: number;
+  dy: float64;
   name: string;
   value: any;
   x: number;
-  y: number;
+  y: float64;
   // tree attributes
   depth: number;
   targetNodes: number[];
@@ -1261,7 +1264,7 @@ export interface SankeyLink {
   ty: number;
 }
 
-export type Size = { width: number; height: number };
+export type Size = { width: float64; height: float64 };
 
 /**
  * These are the props we are going to pass to an `activeDot` or `dot` if it is a function or a custom Component
@@ -1522,8 +1525,8 @@ export type TouchPointer = HTMLTouchPointer | SVGTouchPointer;
  * @public
  */
 export interface RelativePointer {
-  relativeX: number;
-  relativeY: number;
+  relativeX: float64;
+  relativeY: float64;
 }
 
 /**

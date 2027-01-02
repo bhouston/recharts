@@ -11,6 +11,12 @@ export type AllAxisTypes = 'xAxis' | 'yAxis' | 'zAxis' | 'radiusAxis' | 'angleAx
  */
 export type RenderableAxisType = 'xAxis' | 'yAxis' | 'angleAxis' | 'radiusAxis';
 
+/**
+ * @ensures horizontal: implies(state.layout.layoutType === 'horizontal', result === 'xAxis')
+ * @ensures vertical: implies(state.layout.layoutType === 'vertical', result === 'yAxis')
+ * @ensures centric: implies(state.layout.layoutType === 'centric', result === 'angleAxis')
+ * @ensures radial: implies(state.layout.layoutType === 'radial', result === 'radiusAxis')
+ */
 export const selectTooltipAxisType = (state: RechartsRootState): RenderableAxisType => {
   const layout = selectChartLayout(state);
 

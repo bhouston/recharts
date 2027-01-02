@@ -58,6 +58,7 @@ const EventSynchronizer = (): ReactNode => {
   return null;
 };
 
+/** @ensures typeof value === 'number' ? Object.is(result, value) : !Number.isNaN(result) */
 function getNumberOrZero(value: number | string | undefined): number {
   if (typeof value === 'number') {
     return value;

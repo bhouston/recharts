@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { shallowEqual } from 'react-redux';
 import { TickItem } from './types';
 import { RechartsScale } from './scale/RechartsScale';
@@ -39,6 +40,10 @@ const propsToShallowCompare = new Set<string>([
  * @param x first value to compare
  * @param y second value to compare
  * return true if the same, false if different
+ * @ensures same: implies(x === y, result)
+ * @ensures bothNaN: implies(typeof x === 'number' && typeof y === 'number' && Number.isNaN(x) && Number.isNaN(y), result)
+ * @ensures empty: implies((x === null || x === undefined) && (y === null || y === undefined), result)
+ * @ensures different: implies(typeof x === 'string' && typeof y === 'string' && x !== y, !result)
  */
 function sameValueZero(x: unknown, y: unknown): boolean {
   if (x == null && y == null) {
@@ -111,7 +116,12 @@ export function propsAreEqual<T extends Record<string, unknown>>(prevProps: T, n
 
 const EPSILON = 1e-6;
 
-export function areNumbersApproximatelyEqual(a: number | undefined, b: number | undefined): boolean {
+/**
+ * @ensures same: implies(Object.is(a, b), result)
+ * @ensures missing: implies((a === undefined) !== (b === undefined), !result)
+ * @ensures near: implies(result && a !== undefined && b !== undefined && Number.isFinite(a) && Number.isFinite(b), Math.abs(a - b) < 1e-6)
+ */
+export function areNumbersApproximatelyEqual(a: float64 | undefined, b: float64 | undefined): boolean {
   if (a === b) {
     return true;
   }
@@ -124,6 +134,12 @@ export function areNumbersApproximatelyEqual(a: number | undefined, b: number | 
   return Math.abs(a - b) < EPSILON;
 }
 
+/**
+ * @ensures number: implies(typeof a === 'number' && typeof b === 'number' && Object.is(a, b), result)
+ * @ensures near: implies(typeof a === 'number' && typeof b === 'number' && Number.isFinite(a) && Number.isFinite(b) && result, Math.abs(a - b) < 1e-6)
+ * @ensures text: implies(typeof a === 'string' && typeof b === 'string', result === (a === b))
+ * @ensures kinds: implies(typeof a === 'number' && typeof b === 'string' || typeof a === 'string' && typeof b === 'number', !result)
+ */
 export function areChartValuesApproximatelyEqual(a: unknown, b: unknown): boolean {
   if (typeof a === 'number' && typeof b === 'number') {
     return areNumbersApproximatelyEqual(a, b);

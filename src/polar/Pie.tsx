@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import * as React from 'react';
 import { MutableRefObject, ReactElement, ReactNode, SVGProps, useMemo, useRef } from 'react';
 import get from 'es-toolkit/compat/get';
@@ -752,6 +753,7 @@ const SetPieTooltipEntrySettings = React.memo(
   },
 );
 
+/** @ensures result === (x > cx ? 'start' : x < cx ? 'end' : 'middle') */
 const getTextAnchor = (x: number, cx: number) => {
   if (x > cx) {
     return 'start';
@@ -788,7 +790,12 @@ const parseCoordinateOfPie = (pieSettings: PieSettings, offset: ChartOffsetInter
   return { cx, cy, innerRadius, outerRadius, maxRadius };
 };
 
-const parseDeltaAngle = (startAngle: number, endAngle: number) => {
+/**
+ * @ensures limit: !(result > 360) && !(result < -360)
+ * @ensures sign: implies(endAngle - startAngle > 0, !(result < 0)) && implies(endAngle - startAngle < 0, !(result > 0))
+ * @ensures same: implies(endAngle - startAngle === 0, result === 0)
+ */
+const parseDeltaAngle = (startAngle: float64, endAngle: float64) => {
   const sign = mathSign(endAngle - startAngle);
   const deltaAngle = Math.min(Math.abs(endAngle - startAngle), 360);
 
@@ -1059,7 +1066,11 @@ function PieSectors(props: PieSectorsProps) {
 
 // getValueByDataKey returns null as-is (the default applies only to undefined), so treat it like 0.
 // See: https://github.com/recharts/recharts/issues/7965
-function isNonZeroNumber(value: unknown): value is number {
+/**
+ * @ensures number: implies(typeof value === 'number', result === (value !== 0 && !Number.isNaN(value)))
+ * @ensures other: implies(typeof value === 'string' || value === null || value === undefined, !result)
+ */
+function isNonZeroNumber(value: unknown): boolean {
   return isNumber(value) && value !== 0;
 }
 

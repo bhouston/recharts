@@ -1,3 +1,4 @@
+import type { float64 } from '@verifyscript/core';
 import { createSelector } from 'reselect';
 import type { RechartsRootState } from '../store';
 import type { NormalizedStackId } from '../../util/ChartUtils';
@@ -6,8 +7,14 @@ import { selectUnfilteredCartesianItems } from './axisSelectors';
 import type { CartesianGraphicalItemSettings } from '../graphicalItemsSlice';
 import { selectBarRectangles } from './barSelectors';
 
+/**
+ * @ensures result === stackId
+ */
 const pickStackId = (state: RechartsRootState, stackId: NormalizedStackId): NormalizedStackId => stackId;
 
+/**
+ * @ensures result === isPanorama
+ */
 const pickIsPanorama = (state: RechartsRootState, stackId: NormalizedStackId, isPanorama: boolean): boolean =>
   isPanorama;
 
@@ -96,6 +103,11 @@ export const selectStackRects: (
 /** Complete non-negative number with an optional px suffix. Other units are rejected. */
 const PIXEL_STROKE_WIDTH = /^\+?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?(?:px)?$/i;
 
+/**
+ * @ensures Number.isFinite(result)
+ * @ensures implies(typeof strokeWidth === 'number' && strokeWidth < 0, result === 0)
+ * @ensures implies(typeof strokeWidth === 'number' && Number.isFinite(strokeWidth) && strokeWidth >= 0, Object.is(result, strokeWidth))
+ */
 const parseStrokeWidth = (strokeWidth: number | string | undefined): number => {
   if (typeof strokeWidth === 'string') {
     const trimmed = strokeWidth.trim();
@@ -132,8 +144,11 @@ export const selectMaxStrokeWidthOfStack: (
  * Grows the rectangle by the given amount in every direction.
  * Rectangles with negative width or height (stackOffset="sign") are normalized
  * so that the returned rectangle always has non-negative dimensions.
+ * @ensures same: implies(inflation === 0, Object.is(result.x, rect.x) && Object.is(result.y, rect.y) && Object.is(result.width, rect.width) && Object.is(result.height, rect.height))
+ * @ensures size: implies(inflation !== 0, Object.is(result.width, Math.abs(rect.width) + 2 * inflation) && Object.is(result.height, Math.abs(rect.height) + 2 * inflation))
+ * @ensures corner: implies(inflation !== 0, Object.is(result.x, Math.min(rect.x, rect.x + rect.width) - inflation) && Object.is(result.y, Math.min(rect.y, rect.y + rect.height) - inflation))
  */
-export const inflateRectangle = (rect: BarStackItem, inflation: number): BarStackItem => {
+export const inflateRectangle = (rect: BarStackItem, inflation: float64): BarStackItem => {
   if (inflation === 0) {
     return rect;
   }
